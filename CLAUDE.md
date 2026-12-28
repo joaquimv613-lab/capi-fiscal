@@ -20,7 +20,7 @@ Os agentes conversam por arquivos na pasta `trabalho/<data>/` (crie a pasta do d
 4. **pesquisador** (de novo, modo revisão) → confere cada número, data e afirmação do roteiro contra `fatos.md`.
    Se algo não tiver fonte, devolve ao roteirista. Se não der pra resolver, PARE e avise o Joaquim.
 5. **narrador** → gera a prévia (`python3 kit/produzir.py <json> --previa`), confere duração e pronúncia.
-6. **animador** → renderiza o vídeo final, olha o `contato.jpg` e quadros do vídeo, corrige layout se preciso.
+6. **animador** → renderiza o vídeo final (com os mesmos `--narracao/--palavras` do narrador, se houver), olha o `contato.jpg` e quadros do vídeo, corrige layout se preciso.
 7. **publicador** → sobe o vídeo pro GitHub, agenda no Metricool como rascunho, atualiza a pauta e o
    histórico, e manda o vídeo pro Joaquim com a legenda.
 
@@ -42,4 +42,6 @@ A produção diária usa sempre o que está no `main`.
 - Paleta: papel #F6F5F0, tinta #121212, limão #C6F432 (destaque), imposto #FF7A45, crédito #1FA055,
   alerta #E5383B. Laranja = imposto, verde = crédito/certo, vermelho = erro, limão = palavra-chave.
 - Mascote: Capi (capivara de óculos redondos e gravata borboleta limão), desenhada em `kit/lib.py`.
-- Voz: Kokoro `pm_alex`, velocidade 0.9. Trilha lo-fi e efeitos gerados em `kit/audio.py`.
+- Voz oficial: ElevenLabs "Jonas" (voice_id `wTABSOIKENuRDeLiHYDF`, modelo eleven_v4), escolhida pelo Joaquim.
+  Reserva quando o ElevenLabs não estiver disponível: Kokoro `pm_alex`, velocidade 0.9 (veja `.claude/agents/narrador.md`).
+- Trilha lo-fi e efeitos gerados em `kit/audio.py`.
