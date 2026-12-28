@@ -14,11 +14,13 @@ O repositório é público: nunca escreva e-mail, senha ou token em arquivo nenh
 4. Confira que o link público responde 200:
    `curl -sI https://raw.githubusercontent.com/joaquimv613-lab/capi-fiscal/main/videos/<slug>.mp4`
    (se der 404, espere uns segundos e tente de novo).
-5. No Metricool (blogId 9339181, fuso America/Belem), crie o post do TikTok para hoje às 12:00
-   (se já passou das 11:30, amanhã às 12:00). Antes, veja com `getScheduledPosts` se já existe post nesse dia;
-   se existir, use o próximo dia livre, às 12:00. Crie com `createScheduledPostForReview`:
-   reviewers = `ownerUsername` de `getBrandSettings`, approvalSystem `any`, media [link do mp4],
-   texto = `legenda` do JSON, tiktokData {"privacyOption": "PUBLIC_TO_EVERYONE", "isAigc": true}.
-   Se der erro de plano (sem gestão de equipe), use `createScheduledPost` com `"draft": true` (rascunho: só sai
-   quando o Joaquim tirar do rascunho no app). Nunca agende sem uma dessas duas travas.
-6. Devolva: link do Metricool (plannerUrl), horário, qual trava foi usada (revisão ou rascunho) e a legenda.
+5. Horário: escolha entre **12:00 e 19:00** (America/Belem). Consulte `getBestTimeToPostByNetwork` (tiktok) para o
+   dia e pegue o melhor valor entre 12h e 19h; se não houver dado, alterne (episódio par 12:00, ímpar 19:00).
+   Use hoje se ainda faltar mais de 1 hora; senão, amanhã. Antes, veja com `getScheduledPosts` se já existe post
+   nesse dia; se existir, use o próximo dia livre.
+6. No Metricool (blogId 9339181, fuso America/Belem), crie o post do TikTok como **RASCUNHO** com
+   `createScheduledPost`: `"draft": true`, `"autoPublish": true`, media [link do mp4], texto = `legenda` do JSON,
+   tiktokData {"privacyOption": "PUBLIC_TO_EVERYONE", "isAigc": true, "title": <título curto, até ~60 letras,
+   tirado da capa>} (o título do TikTok é obrigatório). Rascunho só vai ao ar quando o Joaquim tirar do rascunho
+   no app do Metricool. NUNCA crie com `"draft": false`.
+7. Devolva: link do Metricool (plannerUrl), dia e horário, e a legenda.

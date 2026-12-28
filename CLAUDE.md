@@ -4,8 +4,8 @@ Série de vídeos curtos (TikTok @capfiscal1) sobre a Reforma Tributária, apres
 Dono: Joaquim (trabalha no departamento fiscal de uma contabilidade). Fala português do Brasil, informal.
 
 ## Regra de ouro
-**Nada é publicado sem a aprovação do Joaquim.** O vídeo vai para o Metricool aguardando aprovação dele
-(ou como rascunho). Nunca use `createScheduledPost` com publicação automática direta.
+**Nada é publicado sem a aprovação do Joaquim.** O vídeo vai para o Metricool como **rascunho agendado**
+(`"draft": true`). Ele aprova tirando do rascunho no app do Metricool. Nunca crie post com `"draft": false`.
 
 ## Produção do vídeo do dia (6 agentes, nesta ordem)
 
@@ -21,7 +21,7 @@ Os agentes conversam por arquivos na pasta `trabalho/<data>/` (crie a pasta do d
    Se algo não tiver fonte, devolve ao roteirista. Se não der pra resolver, PARE e avise o Joaquim.
 5. **narrador** → gera a prévia (`python3 kit/produzir.py <json> --previa`), confere duração e pronúncia.
 6. **animador** → renderiza o vídeo final, olha o `contato.jpg` e quadros do vídeo, corrige layout se preciso.
-7. **publicador** → sobe o vídeo pro GitHub, agenda no Metricool aguardando aprovação, atualiza a pauta e o
+7. **publicador** → sobe o vídeo pro GitHub, agenda no Metricool como rascunho, atualiza a pauta e o
    histórico, e manda o vídeo pro Joaquim com a legenda.
 
 Ao final, mande para o Joaquim (SendUserFile + SendUserMessage): o vídeo, a capa, a legenda, o horário agendado
@@ -29,10 +29,14 @@ e o link do Metricool, dizendo claramente que **só sai depois que ele aprovar**
 
 ## Dados fixos
 - Metricool: brand/blogId `9339181`, rede `tiktok`, fuso `America/Belem`.
-- Revisor (aprovação): o e-mail do dono da marca, campo `ownerUsername` de `getBrandSettings` no Metricool
-  (não escreva e-mail em arquivo nenhum: o repositório é público).
-- Horário padrão de publicação: **12:00** (America/Belem) do dia da produção.
+- Nunca escreva e-mail, senha ou token em arquivo nenhum: o repositório é público.
+- Horário de publicação: entre **12:00 e 19:00** (America/Belem), escolhido pelo publicador.
 - Vídeos públicos: `https://raw.githubusercontent.com/joaquimv613-lab/capi-fiscal/main/videos/<arquivo>`.
+
+## Diretor de arte (semanal)
+O agente **diretor-de-arte** (`.claude/agents/diretor-de-arte.md`) roda uma vez por semana, separado da produção
+diária. Ele pesquisa e testa melhorias de gráfico num branch e só entra no `main` depois que o Joaquim aprovar.
+A produção diária usa sempre o que está no `main`.
 
 ## Identidade visual (não mudar sem o Joaquim pedir)
 - Paleta: papel #F6F5F0, tinta #121212, limão #C6F432 (destaque), imposto #FF7A45, crédito #1FA055,
