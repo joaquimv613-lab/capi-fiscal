@@ -23,16 +23,41 @@ slug      "epNN-assunto-curto"
 titulo    título interno
 selo      texto da etiqueta verde no topo, ex. "SPLIT PAYMENT" ou "PRECIFICAÇÃO · PARTE 4" (curto, até ~24 letras)
 fontes    lista das fontes usadas
-capa      {"linhas": ["..."], "destaque": "...", "capi": "susto|feliz|pensando"}
+capa      {"linhas": ["..."], "destaque": "...", "capi": "susto|feliz|pensando|..."} (qualquer humor da tabela abaixo)
 legenda   legenda curta do TikTok + 6 a 8 hashtags, sempre com #reformatributaria e #capifiscal
 cenas     lista de cenas
 ```
 
 ## Campos comuns a toda cena
-- `tipo` (um dos modelos abaixo), `fala` (lista de frases), `capi`: normal | feliz | susto | pensando | comemora | tchau
+- `tipo` (um dos modelos abaixo), `fala` (lista de frases), `capi` (humor da Capi, tabela abaixo)
 - `selo`: etiqueta no topo da cena, texto ou {"texto": "...", "cor": "imposto|credito|alerta|tinta|limao"}
 - Em itens de lista (linhas, passos, itens) dá pra pôr `"em": 0.5` (0 a 1) para escolher quando aparece na fala.
 - Cores aceitas: tinta, cinza, limao, imposto, credito, alerta, branco.
+
+## Humores da Capi (`capi`)
+A Capi fala sincronizada com a narração (a boca abre conforme o volume do `narr.wav`), pisca (às vezes duas vezes),
+mexe as sobrancelhas e olha para cada texto que aparece. O humor escolhido entra com força a ~70% da fala da cena;
+antes disso ela fica num rosto de "preparação". Veja todos em `python3 kit/expressoes.py` (gera a folha de expressões).
+
+| `capi` | o que aparece | bom para |
+|---|---|---|
+| `normal` | rosto neutro, falando | explicação |
+| `feliz` | olhos fechadinhos de alegria, sorriso | notícia boa |
+| `susto` | olhos arregalados, boca em "O", sinais vermelhos de alerta, treme | gancho, mudança grande |
+| `pensando` | olha pra cima, sobrancelha levantada, bolinhas de pensamento | pergunta, dúvida comum |
+| `duvida` | uma sobrancelha só, boca torta, "?" limão flutuando | "será que...?" |
+| `eita` | careta de dentes cerrados, sobrancelhas preocupadas, gota de suor | risco, multa, erro caro |
+| `bravo` | sobrancelhas em V, boca triste, veia de raiva | erro comum, cobrança indevida |
+| `rindo` | olhos "> <", boca aberta, lagriminhas, cabeça balançando | piada, alívio |
+| `piscadinha` | pisca um olho com brilho | dica esperta |
+| `estrelinhas` | olhos de estrela e brilhos em volta | economia, crédito, vantagem |
+| `comemora` | braços pra cima, pulinhos e brilhos | passo final, conquista |
+| `tchau` | acena | fechamento (o `cta` já usa) |
+| `apontando` | aponta para o texto, "cutuca" quando algo novo aparece | lista, passo a passo |
+| `calculadora` | segura uma calculadora com o visor piscando | contas, alíquotas |
+| `nota` | segura uma NF-e | nota fiscal, destaque de imposto |
+
+`capi_pos` (opcional): `baixo` (padrão, em pé no chão espelhado), `centro` (maior) ou `topo` (pequena ao lado do título).
 
 ## Modelos de cena
 | tipo | campos | uso |

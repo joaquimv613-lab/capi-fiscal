@@ -8,8 +8,14 @@ from lib import *
 
 COR = {"tinta": TINTA, "cinza": CINZA, "limao": LIMAO, "imposto": IMPOSTO,
        "credito": CREDITO, "alerta": ALERTA, "branco": BRANCO}
+# humor do roteiro -> rosto depois do momento forte; ANTES = rosto até lá; OBJETO = gesto/objeto na mão
 HUMOR = {"normal": "neutral", "feliz": "happy", "susto": "shock", "pensando": "think",
-         "comemora": "happy", "tchau": "happy"}
+         "comemora": "happy", "tchau": "happy", "piscadinha": "wink", "rindo": "laugh", "eita": "eita",
+         "apontando": "happy", "calculadora": "happy", "nota": "happy", "estrelinhas": "star",
+         "bravo": "angry", "duvida": "doubt"}
+ANTES = {"susto": "think", "pensando": "neutral", "eita": "doubt", "duvida": "neutral", "bravo": "think",
+         "estrelinhas": "happy", "rindo": "happy", "piscadinha": "happy", "comemora": "happy", "tchau": "happy"}
+OBJETO = {"apontando": "point", "calculadora": "calc", "nota": "nota"}
 LX, RX = 90, 990
 CW = RX - LX
 
@@ -58,15 +64,19 @@ class Tempo:
 def capi_final(c, spec, lt, gt, S, padrao="baixo", alto=False):
     humor = spec.get("capi", "normal")
     mood_fim = HUMOR.get(humor, "neutral")
-    ativo = lt > S * 0.7
-    mood = mood_fim if ativo else ("think" if humor in ("susto", "pensando") else "neutral")
+    t_at = S * 0.7
+    ativo = lt > t_at
+    mood = mood_fim if ativo else ANTES.get(humor, "neutral")
     pos = spec.get("capi_pos", padrao)
-    if pos == "topo": x, y, sc = 965, 560, 0.34
-    elif pos == "centro": x, y, sc = 780, 1380, 0.7
-    else: x, y, sc = (780, 1520, 0.42) if alto else (780, 1470, 0.5)
-    shake = clamp(1 - (lt - S * 0.7) / 0.6) if (ativo and humor == "susto") else 0
-    capi(c, x, y, sc, gt, mood, shake=shake,
-         arms_up=(ativo and humor == "comemora"), wave=(humor == "tchau"))
+    look = (-1.0, -0.7)
+    if pos == "topo": x, y, sc = 965, 560, 0.34; look = (-1.0, 0.4)
+    elif pos == "centro": sc = 0.7; x, y = 780, FY - 212 * sc
+    else: sc = 0.42 if alto else 0.5; x, y = 780, FY - 212 * sc
+    react = clamp((lt - t_at) / 0.35) if ativo else 0
+    shake = clamp(1 - (lt - t_at) / 0.6) if (ativo and humor in ("susto", "eita")) else 0
+    capi(c, x, y, sc, gt, mood, shake=shake, look=look, react=react if react < 1 else 0,
+         arms_up=(ativo and humor == "comemora"), hop=(ativo and humor == "comemora"),
+         wave=(humor == "tchau"), prop=OBJETO.get(humor))
 
 
 def pill_topo(c, spec, lt):
@@ -76,6 +86,21 @@ def pill_topo(c, spec, lt):
     col = cor(p.get("cor") if isinstance(p, dict) else None, TINTA)
     fg = TINTA if col == LIMAO else BRANCO
     pop(c, lt, 0.05, 260, 560, lambda: pill(c, txt.upper(), LX, 520, 36, bg=col, fg=fg))
+
+
+def bar3d(c, x, y, w, h, col):
+    """barra com volume: face da frente com luz, lateral e topo em perspectiva."""
+    d = min(22, w * 0.14)
+    c.set_source_rgba(0, 0, 0, 0.10); rrect(c, x + 6, y + 10, w + d, h, 18); c.fill()
+    c.new_path(); c.move_to(x + w - 4, y + 8); c.line_to(x + w + d, y - d + 8); c.line_to(x + w + d, y + h - d); c.line_to(x + w - 4, y + h); c.close_path()
+    c.set_source_rgb(*lit(col, -0.3)); c.fill()
+    c.new_path(); c.move_to(x + 10, y); c.line_to(x + 10 + d, y - d); c.line_to(x + w + d, y - d); c.line_to(x + w, y); c.close_path()
+    c.set_source_rgb(*lit(col, 0.3)); c.fill()
+    rrect(c, x, y, w, h, 18)
+    g = cairo.LinearGradient(x, 0, x + w, 0)
+    g.add_color_stop_rgb(0, *lit(col, 0.18)); g.add_color_stop_rgb(0.5, *col); g.add_color_stop_rgb(1, *lit(col, -0.1))
+    c.set_source(g); c.fill()
+    glint(c, x + w * 0.28, y + min(h, 300) * 0.3, w * 0.1, min(h, 300) * 0.25, 0, 0.35)
 
 
 # ---------------- modelos ----------------
@@ -152,8 +177,8 @@ def m_frase(spec, ctl):
 def badge_titulo(c, num, titulo, y=560):
     x = LX
     if num:
-        c.arc(LX + 50, y, 50, 0, 2 * math.pi); c.set_source_rgb(*TINTA); c.fill()
-        text(c, str(num), LX + 50, y + 24, 66, LIMAO, "black", anchor="c"); x = LX + 125
+        ball(c, LX + 50, y, 50, TINTA)
+        text(c, str(num), LX + 50, y + 24, 66, LIMAO, "black", anchor="c", depth=False); x = LX + 125
     sz = fit(c, titulo.upper(), "black", 72, RX - x - (130 if True else 0))
     text(c, titulo.upper(), x, y + 26, sz)
 
@@ -218,7 +243,7 @@ def m_comparacao(spec, ctl):
                 x = LX + 40 + k * (bw + gap)
                 h = max(40, maxh * b["valor"] / vmax) * p
                 col = cor(b.get("cor"), CREDITO)
-                rrect(c, x, base - h, bw, h, 26); c.set_source_rgb(*col); c.fill()
+                bar3d(c, x, base - h, bw, h, col)
                 txt = b.get("texto", str(b["valor"]))
                 if p > 0.5:
                     s2 = fit(c, txt, "black", 64, bw - 20)
@@ -255,8 +280,8 @@ def m_passos(spec, ctl):
             fill = LIMAO if k == len(passos) - 1 else BRANCO
             def st(lab=lab, y=y, k=k, fill=fill):
                 card(c, LX, y, CW, 140, 36, fill=fill)
-                c.arc(LX + 75, y + 70, 42, 0, 2 * math.pi); c.set_source_rgb(*TINTA); c.fill()
-                text(c, str(k + 1), LX + 75, y + 90, 54, BRANCO, "black", anchor="c")
+                ball(c, LX + 75, y + 70, 42, TINTA)
+                text(c, str(k + 1), LX + 75, y + 90, 54, BRANCO, "black", anchor="c", depth=False)
                 s2 = fit(c, lab, "xb", 60, CW - 190)
                 text(c, lab, LX + 145, y + 70 + s2 * 0.36, s2, TINTA, "xb")
             if lt >= t: slide(c, lt, t, st, dy=40)
@@ -283,15 +308,17 @@ def m_linha_tempo(spec, ctl):
             last = max(k for k, t in enumerate(ti) if lt >= t)
             p = eo(prog(lt, ti[last], 0.4))
             yend = y0 + 40 + step * (last - 1 + p) if last > 0 else y0 + 40
-            c.set_source_rgb(*TINTA); c.set_line_width(8)
-            c.move_to(LX + 40, y0 + 40); c.line_to(LX + 40, max(y0 + 40, yend)); c.stroke()
+            y1 = max(y0 + 40, yend)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.set_source_rgba(0, 0, 0, 0.12); c.set_line_width(12); c.move_to(LX + 44, y0 + 46); c.line_to(LX + 44, y1 + 6); c.stroke()
+            c.set_source_rgb(*TINTA); c.set_line_width(10); c.move_to(LX + 40, y0 + 40); c.line_to(LX + 40, y1); c.stroke()
+            c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(3); c.move_to(LX + 37, y0 + 40); c.line_to(LX + 37, y1); c.stroke()
         for k, (it, t) in enumerate(zip(itens, ti)):
             y = y0 + 40 + k * step
             col = cor(it.get("cor"), LIMAO)
             def row(it=it, y=y, col=col):
-                c.arc(LX + 40, y, 26, 0, 2 * math.pi); c.set_source_rgb(*col); c.fill_preserve()
-                c.set_source_rgb(*TINTA); c.set_line_width(6); c.stroke()
-                text(c, it["ano"], LX + 95, y + 22, 64, TINTA, "black")
+                ball(c, LX + 40, y, 27, col, TINTA, 6)
+                text(c, it["ano"], LX + 95, y + 22, 64, TINTA, "black", depth=True)
                 s2 = fit(c, it["texto"], "xb", 44, CW - 330, 28)
                 text(c, it["texto"], LX + 300, y + 16, s2, CINZA, "xb")
             if lt >= t: slide(c, lt, t, row, dy=24)
@@ -324,7 +351,7 @@ def m_cta(spec, ctl):
                 c.move_to(ax, ay); c.line_to(ax + 60, ay); c.stroke()
                 c.move_to(ax + 35, ay - 25); c.line_to(ax + 60, ay); c.line_to(ax + 35, ay + 25); c.stroke()
             pop(c, lt, tp, LX + 300, yy + 45, nxt)
-        capi(c, 760, 1400, 0.62, gt, "happy", wave=True)
+        capi(c, 760, FY - 212 * 0.62, 0.62, gt, "happy", wave=True)
     return f
 
 
@@ -351,7 +378,7 @@ def capa(ep, path):
     """Imagem de capa 1080x1920 (jpg)."""
     cp = ep.get("capa", {})
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
-    CUR["scene"] = 1; CUR["lt"] = 5
+    CUR["scene"] = 1; CUR["lt"] = 5; CUR["last_evt"] = -9.0; CUR["cam"] = (0.0, 0.0)
     background(c, 0); make_header(ep)(c, 0)
     linhas = [l.upper() for l in cp.get("linhas", [])]
     dest = cp.get("destaque", "").upper()
@@ -362,7 +389,9 @@ def capa(ep, path):
         text(c, l, LX, y, sz); y += sz + 8
     if dest:
         highlight_word(c, 99, 0, dest, LX, y, sz, burst=False); y += sz
-    capi(c, W / 2, 1380, 0.95, 0.3, HUMOR.get(cp.get("capi", "susto"), "shock"))
+    capi(c, W / 2, FY - 212 * 0.95, 0.95, 0.3, HUMOR.get(cp.get("capi", "susto"), "shock"), talk=0,
+         prop=OBJETO.get(cp.get("capi")))
+    finish(surf, c, 0.3); vignette(surf)
     surf.write_to_png(path + ".png")
     import subprocess
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path + ".png", "-q:v", "3", path], check=True)

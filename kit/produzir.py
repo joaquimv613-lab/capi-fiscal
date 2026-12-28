@@ -1,6 +1,7 @@
 """Gera um episódio completo a partir do roteiro em JSON.
 
-uso: python3 kit/produzir.py episodios/epXX-slug.json [--previa]
+uso: python3 kit/produzir.py episodios/epXX-slug.json [--previa] [--narracao audio.mp3 --palavras palavras.json]
+     python3 kit/produzir.py episodios/epXX-slug.json --texto-elevenlabs   (imprime o texto pra mandar ao ElevenLabs)
 saída: saida/<slug>/<slug>.mp4, capa.jpg, contato.jpg (uma foto do fim de cada cena), resumo.json
 --previa: só gera a narração e o contato.jpg, sem renderizar o vídeo (rápido, pra revisar o layout)
 """
@@ -42,6 +43,52 @@ def narrar(ep, out):
     json.dump(tl, open(f"{out}/tl.json", "w"), ensure_ascii=False, indent=1)
     return tl
 
+PRONUNCIA_EL = [(r"\bIBS\b", "I-B-S"), (r"\bICMS\b", "I-C-M-S"), (r"\bCBS\b", "C-B-S")]
+
+def texto_elevenlabs(ep):
+    """Texto único da narração para o ElevenLabs (frases na ordem, separadas por espaço)."""
+    fr = [f for c in ep["cenas"] for f in c["fala"]]
+    out = []
+    for f in fr:
+        for a, b in PRONUNCIA_EL: f = re.sub(a, b, f)
+        out.append(f)
+    return out
+
+def narrar_externa(ep, out, audio, palavras):
+    """Usa a narração do ElevenLabs (mp3 + tempos das palavras) em vez da voz local."""
+    import numpy as np, soundfile as sf
+    LEAD = 0.35
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-ac", "1", "-ar", "24000", f"{out}/_el.wav"], check=True)
+    a, sr = sf.read(f"{out}/_el.wav"); os.remove(f"{out}/_el.wav")
+    words = [w for w in json.load(open(palavras)) if w.get("type", "word") == "word"]
+    frases = texto_elevenlabs(ep)
+    ntok = [len(f.split()) for f in frases]
+    total_audio = len(a) / sr
+    if sum(ntok) == len(words):
+        spans, k = [], 0
+        for n in ntok:
+            spans.append((words[k]["start"], words[k + n - 1]["end"])); k += n
+    else:  # contagem não bateu: divide pelo tamanho do texto
+        print(f"AVISO: {len(words)} palavras no áudio x {sum(ntok)} no roteiro; usando proporção", file=sys.stderr)
+        tot = sum(len(f) for f in frases); t = 0; spans = []
+        for f in frases:
+            d = total_audio * len(f) / tot; spans.append((t, t + d)); t += d
+    tl, k = [], 0
+    for cena in ep["cenas"]:
+        sents = []
+        for frase in cena["fala"]:
+            s, e = spans[k]; k += 1
+            sents.append({"text": frase, "start": LEAD + s, "dur": e - s})
+        tl.append({"start": sents[0]["start"], "end": 0, "sents": sents})
+    for i in range(len(tl) - 1):
+        tl[i]["end"] = tl[i + 1]["start"]
+    tl[0]["start"] = LEAD if tl[0]["start"] < LEAD else tl[0]["start"]
+    tl[-1]["end"] = LEAD + total_audio + 1.0
+    full = np.concatenate([np.zeros(int(sr * LEAD)), a, np.zeros(int(sr * 1.0))]).astype(np.float32)
+    sf.write(f"{out}/narr.wav", full, sr)
+    json.dump(tl, open(f"{out}/tl.json", "w"), ensure_ascii=False, indent=1)
+    return tl
+
 def _render(args):
     i, epf, out = args
     os.chdir(out)
@@ -68,13 +115,19 @@ def contato(ep, epf, out):
     g.save("contato.jpg", quality=85)
     for f in glob.glob("prev_*.png"): os.remove(f)
 
+def _arg(nome):
+    return os.path.abspath(sys.argv[sys.argv.index(nome) + 1]) if nome in sys.argv else None
+
 def main():
     epf = os.path.abspath(sys.argv[1]); previa = "--previa" in sys.argv
     ep = json.load(open(epf)); slug = ep["slug"]
+    if "--texto-elevenlabs" in sys.argv:
+        print(" ".join(texto_elevenlabs(ep))); return
     out = os.path.abspath(os.path.join(os.path.dirname(epf), "..", "saida", slug))
     os.makedirs(out, exist_ok=True)
     for f in glob.glob(f"{out}/sc*"): os.remove(f)
-    tl = narrar(ep, out)
+    audio, palavras = _arg("--narracao"), _arg("--palavras")
+    tl = narrar_externa(ep, out, audio, palavras) if audio and palavras else narrar(ep, out)
     contato(ep, epf, out)
     if previa:
         print(json.dumps({"contato": f"{out}/contato.jpg", "duracao": round(tl[-1]["end"], 1)})); return
