@@ -8,6 +8,6 @@ Ordem no ar da série nova (padrão aprovado em 27/12/2026): 1º transição (ep
 | 01 (antigo) | 2026-12-20 | Precificação parte 1 | (feito à mão) | postado; refeito no padrão novo (ep01 abaixo) |
 | 02 (antigo) | 2026-12-21 | Precificação parte 2 | (feito à mão) | postado; refeito no padrão novo (ep02 abaixo) |
 | 03 | 2026-12-27 | Precificação parte 3: a transição (visual novo + voz Jonas) | episodios/ep03-transicao.json | postado em 28/12 12:51 (1º vídeo da série nova) |
-| 01 | 2026-12-28 | Precificação parte 1: o imposto vai pra fora do preço (refeito) | episodios/ep01-precificacao-por-fora.json | em produção: aguardando o mp3 da narração |
-| 02 | 2026-12-28 | Precificação parte 2: a conta na prática (refeito) | episodios/ep02-precificacao-a-conta.json | em produção: aguardando o mp3 da narração |
-| 04 | 2026-12-28 | CBS e IBS: o IVA dual | episodios/ep04-iva-dual.json | em produção: aguardando o mp3 da narração |
+| 01 | 2026-12-28 | Precificação parte 1: o imposto vai pra fora do preço (refeito) | episodios/ep01-precificacao-por-fora.json | vídeo pronto, agendando no Metricool |
+| 02 | 2026-12-28 | Precificação parte 2: a conta na prática (refeito) | episodios/ep02-precificacao-a-conta.json | vídeo pronto, agendando no Metricool |
+| 04 | 2026-12-28 | CBS e IBS: o IVA dual | episodios/ep04-iva-dual.json | vídeo pronto, agendando no Metricool |

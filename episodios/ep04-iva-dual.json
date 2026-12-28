@@ -33,10 +33,6 @@
     },
     {
       "tipo": "frase",
-      "selo": {
-        "texto": "O que é IVA",
-        "cor": "tinta"
-      },
       "linhas": [
         "Imposto sobre"
       ],
@@ -98,17 +94,17 @@
       "itens": [
         {
           "ano": "2027",
-          "texto": "PIS e Cofins saem, entra a CBS",
+          "texto": "PIS e Cofins → CBS",
           "cor": "credito"
         },
         {
           "ano": "2027",
-          "texto": "IPI vai a zero pra quase tudo",
+          "texto": "IPI zera pra quase tudo",
           "cor": "imposto"
         },
         {
           "ano": "2033",
-          "texto": "ICMS e ISS saem, fica o IBS",
+          "texto": "ICMS e ISS → IBS",
           "cor": "credito"
         }
       ],

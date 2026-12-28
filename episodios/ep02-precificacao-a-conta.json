@@ -56,7 +56,7 @@
       ],
       "nota": "imposto de exemplo",
       "nota_cor": "imposto",
-      "capi": "calculadora",
+      "capi": "pensando",
       "fala": [
         "Vamos supor um produto de cem reais, com um imposto de exemplo.",
         "Por dentro, ele já está escondido no preço.",
@@ -108,6 +108,7 @@
           "cor": "imposto"
         }
       ],
+      "barras_em": 0.12,
       "capi": "apontando",
       "fala": [
         "São os mesmos vinte reais.",

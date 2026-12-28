@@ -4,10 +4,10 @@ O pauteiro pega o primeiro tema `[ ]` de cima pra baixo (ou uma ideia de `pauta/
 e o publicador marca `[x]` com a data quando o vídeo for agendado.
 Joaquim pode reordenar, apagar ou acrescentar temas à vontade.
 
-- [x] Precificação parte 1: o imposto vai pra fora do preço (postado manualmente, dez/2026)
-- [x] Precificação parte 2: a conta na prática (postado manualmente, dez/2026)
+- [x] Precificação parte 1: o imposto vai pra fora do preço (postado manualmente, dez/2026) (refeito no padrão novo: episodios/ep01-precificacao-por-fora.json / ep02-precificacao-a-conta.json, 2026-12-28)
+- [x] Precificação parte 2: a conta na prática (postado manualmente, dez/2026) (refeito no padrão novo: episodios/ep01-precificacao-por-fora.json / ep02-precificacao-a-conta.json, 2026-12-28)
 - [x] Precificação parte 3: a transição de 2027 e 2028 (episodios/ep03-transicao.json, 2026-12-27)
-- [ ] CBS e IBS: o que é o "IVA dual" e por que são dois impostos
+- [x] CBS e IBS: o que é o "IVA dual" e por que são dois impostos (episodios/ep04-iva-dual.json, 2026-12-28)
 - [ ] Split payment: o imposto separado na hora do pagamento
 - [ ] Crédito amplo: o que passa a gerar crédito na empresa
 - [ ] Imposto Seletivo: o "imposto do pecado" (o que entra e o que não entra)
