@@ -134,6 +134,10 @@ def main():
     for f in glob.glob(f"{out}/sc*"): os.remove(f)
     audio, palavras = _arg("--narracao"), _arg("--palavras")
     tl = narrar_externa(ep, out, audio, palavras) if audio and palavras else narrar(ep, out)
+    try:
+        import capi3d; capi3d.preparar()     # sprites 3D da Capi (cache em ~/.cache/capi-fiscal/capi3d)
+    except Exception as e:
+        print("AVISO: Capi 3D indisponível, usando o desenho vetorial:", e, file=sys.stderr)
     contato(ep, epf, out)
     if previa:
         print(json.dumps({"contato": f"{out}/contato.jpg", "duracao": round(tl[-1]["end"], 1)})); return

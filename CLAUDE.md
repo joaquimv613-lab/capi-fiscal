@@ -43,8 +43,11 @@ A produção diária usa sempre o que está no `main`.
   cinza #7A6A5A, destaque âmbar #FFB547, imposto #B8400F (terracota escuro), crédito #2E9E6A, alerta #C81D25,
   confete rosa #F28FAD. Âmbar = palavra-chave/marca, terracota = imposto, verde = crédito/certo, vermelho = erro.
   No JSON a cor "limao" continua valendo e significa o destaque âmbar (também aceita "destaque").
-- Mascote: Capi (capivara de massinha, óculos redondos e gravata borboleta âmbar), desenhada em `kit/lib.py`.
-  Ela é a protagonista: fica grande, em pé no chão espelhado, fala com a boca sincronizada e tem legenda embaixo.
+- Mascote: Capi (capivara estilo brinquedo de vinil 3D, óculos redondos finos e gravata borboleta âmbar). Corpo, cabeça,
+  gravata e orelhas são 3D de verdade (`kit/capi3d/capi3d.c`, sprites em cache em `~/.cache/capi-fiscal/capi3d`, precisa
+  de gcc); rosto, braços e gestos em `kit/capi3d.py`; reserva vetorial em `kit/lib.py`. Ela é a protagonista: fica
+  grande, em pé no chão espelhado, fala com a boca sincronizada e tem legenda logo acima da cabeça.
+- Texto na tela: sempre em MAIÚSCULAS e centralizado (o kit faz isso sozinho; o JSON pode vir normal).
 - Voz oficial: ElevenLabs "Jonas" (voice_id `wTABSOIKENuRDeLiHYDF`, modelo eleven_v4), escolhida pelo Joaquim.
   Reserva quando o ElevenLabs não estiver disponível: Kokoro `pm_alex`, velocidade 0.9 (veja `.claude/agents/narrador.md`).
 - Trilha lo-fi e efeitos gerados em `kit/audio.py`.

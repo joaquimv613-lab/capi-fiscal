@@ -80,5 +80,6 @@ já usa; o `cta` também). `topo` antigo agora vira `baixo`. Ela entra em cada c
 | `linha_tempo` | `titulo`, `itens` [{ano, texto, cor}] até 5 | cronograma |
 | `cta` | `grande` (1 palavra), `linhas` [2 linhas], `proximo` (opcional, ex. "PARTE 2: A CONTA") | fechamento |
 
+Tudo que vai para a tela sai em MAIÚSCULAS e centralizado automaticamente (pode escrever normal no JSON).
 Textos longos encolhem sozinhos, mas o ideal é: linhas de até ~18 letras em `gancho`/`frase`,
 rótulos de até ~16 letras em `conta`, passos de até ~26 letras.

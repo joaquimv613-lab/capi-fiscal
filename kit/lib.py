@@ -112,8 +112,8 @@ def font(c, weight, size):
 def tw(c, s): return c.text_extents(s)[4]
 
 def text(c, s, x, y, size, col=INK, weight="black", anchor="l", a=1.0, depth=None):
-    """texto; a partir de 80 px ganha profundidade (sombra suave ou extrusão 3D nas cores)."""
-    font(c, weight, size); w = tw(c, s)
+    """texto (sempre em MAIÚSCULAS); a partir de 80 px ganha profundidade (sombra suave ou extrusão 3D nas cores)."""
+    s = str(s).upper(); font(c, weight, size); w = tw(c, s)
     if anchor == "c": x -= w / 2
     elif anchor == "r": x -= w
     if depth is None: depth = size >= 80 and col != BRANCO
@@ -218,7 +218,7 @@ def confetti(c, lt, t0, x, y, n=16):
         c.set_source_rgba(*lit(col, 0.25 * fl - 0.1), a); c.fill(); c.restore()
 
 def highlight_word(c, lt, t0, s, x, y, size, col=INK, hl=LIME, weight="black", anchor="l", burst=True):
-    font(c, weight, size); w = tw(c, s)
+    s = str(s).upper(); font(c, weight, size); w = tw(c, s)
     if anchor == "c": x -= w / 2
     p = eo(prog(lt, t0, 0.35))
     if p > 0:
@@ -242,7 +242,7 @@ FX = []  # efeitos desenhados por cima, no fim do quadro
 
 def pill(c, s, x, y, size=34, bg=INK, fg=WHITE, anchor="l", a=1.0):
     """etiqueta em forma de botão 3D (com espessura e brilho)."""
-    font(c, "xb", size)
+    s = str(s).upper(); font(c, "xb", size)
     w = tw(c, s); ph = size * 1.9; pw = w + size * 1.4
     if anchor == "c": x -= pw / 2
     d = max(3, size * 0.14)
@@ -437,17 +437,23 @@ def _rim(c, shape, col=(1.0, 0.86, 0.6)):
         c.save(); c.translate(dx, dy); shape(); c.restore()
         c.set_source_rgba(*col, a); c.fill(); c.restore()
 
+CAPI_3D = os.environ.get("CAPI_3D", "1") != "0"
+
 def capi(c, cx, cy, sc, gt, mood="neutral", **kw):
     """Desenha a Capi. cy = centro do corpo; os pés ficam em cy + 212*sc; topo da cabeça em cy - 185*sc.
     Opções: shake, arms_up, wave, look=(dx,dy) para onde fica o texto, talk (None = lê a narração),
     prop="point"|"calc"|"nota", hop (pulinhos), react (0..1, "pop" ao mudar de humor)."""
     CUR["capi_box"] = (cx, cy, sc)
     if CUR.get("sem_capi"): return
+    fn = _capi
+    if CAPI_3D:
+        import capi3d                      # Capi 3D (sprites renderizados); se não der, usa o desenho vetorial
+        if capi3d.disponivel(): fn = capi3d.desenha
     mb = CUR.get("mat_base")
     if mb is not None:            # a Capi não encolhe junto com o conteúdo
-        c.save(); c.set_matrix(mb); _capi(c, cx, cy, sc, gt, mood, **kw); c.restore()
+        c.save(); c.set_matrix(mb); fn(c, cx, cy, sc, gt, mood, **kw); c.restore()
     else:
-        _capi(c, cx, cy, sc, gt, mood, **kw)
+        fn(c, cx, cy, sc, gt, mood, **kw)
 
 def _capi(c, cx, cy, sc, gt, mood="neutral", shake=0.0, arms_up=False, wave=False,
           look=(-1.0, -0.6), talk=None, prop=None, hop=False, react=0.0):
@@ -1108,10 +1114,10 @@ def _medir(i, TL, SCENES, start, end, dur, n):
     ms.flush(); al = np.ascontiguousarray(_np(ms)[..., 3])
     x, y, w, h = cv2.boundingRect(al)
     bx = CUR.get("capi_box")
-    ctop = (bx[1] - 250 * bx[2]) if bx else FY - 40
+    ctop = (bx[1] - 280 * bx[2]) if bx else FY - 40
     on = CUR.get("legenda", True) and (CUR.get("legenda_cenas") or [True] * n)[i]
     if on:
-        cap_cy = min(1400, ctop - 26 - CAP_H / 2); rb = cap_cy - CAP_H / 2 - 22
+        cap_cy = min(1400, ctop - 26 - CAP_H / 2); rb = cap_cy - CAP_H / 2 - 40
     else:
         cap_cy = None; rb = ctop - 26
     fit = (1.0, y, y)

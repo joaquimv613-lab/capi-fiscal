@@ -2,8 +2,9 @@
 
 ## Estado atual
 - main: desenho vetorial 2D com cairo, paleta papel/limão, Capi pequena no canto, cortina entre cenas (~2 min de render).
-- branch `arte/2026-12-27` (aguardando aprovação do Joaquim): estúdio 3D creme e âmbar com chão espelhado, Capi
-  protagonista de massinha com boca sincronizada, legenda estilo TikTok, giros 3D de cards e de cena (~2,5 min de render).
+- branch `arte/2026-12-27` (aguardando aprovação do Joaquim): estúdio creme e âmbar com chão espelhado, Capi 3D de
+  verdade (vinil, raymarching) com boca sincronizada, texto todo em maiúsculas e centralizado, legenda estilo TikTok,
+  giros 3D de cards e de cena (~1 min de render com a voz oficial).
 
 ## Paleta "creme e âmbar" (27/12/2026)
 | papel | tinta | cinza | destaque (âmbar) | imposto | crédito | alerta | confete |
@@ -96,6 +97,30 @@ A boca lê o `narr.wav`, então funciona igual com a voz ElevenLabs ou com a res
 - Render do ep03: com a voz oficial ElevenLabs (`--narracao/--palavras`, 57,7 s de vídeo) **54 s** no total;
   com a voz local Kokoro (65,8 s, inclui gerar a voz) **143 s** (main: 109 s). Limite combinado: ~15 min.
   Folha de expressões: `python3 kit/expressoes.py`. Vídeo de teste no branch: `videos/arte-2026-12-27.mp4` (voz Jonas).
+
+### 2026-12-27 — rodada 4: maiúsculas + centralização e Capi 3D de verdade
+- **Formatação**: `text`, `pill`, `highlight_word`, `fit` e `wrap` passam tudo para MAIÚSCULAS; todos os modelos
+  (gancho, frase, conta, comparação, passos, linha do tempo, cta), o cabeçalho e a capa ficaram centralizados.
+  Na conta o rótulo e o valor continuam nas pontas, com o card centralizado; nos passos a bolinha + texto ficam
+  centralizados no card (mesmo tamanho de letra em todos); a linha do tempo virou um bloco centralizado.
+  A legenda ganhou mais folga acima da cabeça da Capi (os sinais de susto não encostam mais).
+- **Capi 3D**: testei raymarching de SDF em C (gcc -O3 -ffast-math -fopenmp). O three.js no Chrome headless ficou de
+  fora porque o SDF já deu o visual de vinil, é muito mais rápido e não depende de navegador.
+  - Formas suaves (smooth union): corpo em pera, pés, cabeça arredondada com focinho e bochechas, orelhas e gravata.
+  - Acabamento de vinil: luz principal quente com sombra suave, preenchimento frio, luz do céu, luz rebatida do chão,
+    oclusão de ambiente, brilho especular, espalhamento quente nas sombras e luz de contorno âmbar.
+  - Sprites a 2,6 px por unidade (antisserrilhado 2x2), giro de -24° a +24° a cada 3° para corpo, cabeça e gravata
+    (cada sprite leva ~0,3 s; o primeiro preparo leva ~45 s e fica em cache em `~/.cache/capi-fiscal/capi3d`, com
+    a versão ligada ao código do .c). Entre dois giros o kit mistura os sprites vizinhos.
+  - Rosto em vetor por cima, acompanhando o giro (posição e achatamento calculados a partir do ponto 3D): olhos de
+    vinil grandes com 3 brilhos, óculos finos com brilho âmbar na armação e reflexo que passa, sobrancelhas,
+    bochechas, narinas e a boca sincronizada (4 formatos, com dentinhos).
+  - Movimento: respiração, balanço, piscar (às vezes duplo), olhar e giro 3D da cabeça/corpo para o texto que entra,
+    pulo de entrada com giro e squash & stretch, orelhas e topete com atraso, ajeitar os óculos.
+  - Braços e patinhas ainda são vetor sombreado (sem contorno, combinando com o vinil). São o ponto mais fraco
+    no close; próxima rodada: braços 3D em sprites por ângulo.
+  - Close em alta: `python3 kit/closeup.py saida.png [humor]`. Reserva vetorial: `CAPI_3D=0`.
+- Render do ep03 com a voz oficial: **52 s** com o cache pronto.
 
 ### Próximas ideias
 - Capi 3D de verdade em sprites (Blender por software) se o vetor chegar no limite.
