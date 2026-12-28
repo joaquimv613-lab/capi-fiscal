@@ -1,0 +1,369 @@
+"""Modelos de cena da série Capi Fiscal.
+
+Cada cena do episódio (JSON) tem um "tipo" e os campos do modelo. Os elementos
+aparecem ao longo da fala da cena; "em" (0 a 1) num elemento fixa o momento.
+"""
+import math
+from lib import *
+
+COR = {"tinta": TINTA, "cinza": CINZA, "limao": LIMAO, "imposto": IMPOSTO,
+       "credito": CREDITO, "alerta": ALERTA, "branco": BRANCO}
+HUMOR = {"normal": "neutral", "feliz": "happy", "susto": "shock", "pensando": "think",
+         "comemora": "happy", "tchau": "happy"}
+LX, RX = 90, 990
+CW = RX - LX
+
+
+def cor(n, padrao=TINTA):
+    return COR.get(n or "", padrao)
+
+
+def fit(c, s, weight, maxsize, maxw, minsize=34):
+    size = maxsize
+    while size > minsize:
+        font(c, weight, size)
+        if tw(c, s) <= maxw: break
+        size -= 2
+    return size
+
+
+def wrap(c, s, weight, size, maxw):
+    font(c, weight, size)
+    words, lines, cur = s.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if tw(c, t) <= maxw or not cur: cur = t
+        else: lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    return lines
+
+
+class Tempo:
+    """Distribui os momentos de entrada dos elementos ao longo da fala."""
+    def __init__(self, cena_tl, n):
+        s = cena_tl["sents"]
+        self.S = s[-1]["start"] + s[-1]["dur"] - cena_tl["start"]
+        self.n = max(1, n)
+        self.k = 0
+
+    def proximo(self, el=None):
+        if isinstance(el, dict) and "em" in el:
+            t = float(el["em"]) * self.S
+        else:
+            t = 0.05 + (self.k / self.n) * 0.85 * self.S
+        self.k += 1
+        return max(0.05, t)
+
+
+def capi_final(c, spec, lt, gt, S, padrao="baixo", alto=False):
+    humor = spec.get("capi", "normal")
+    mood_fim = HUMOR.get(humor, "neutral")
+    ativo = lt > S * 0.7
+    mood = mood_fim if ativo else ("think" if humor in ("susto", "pensando") else "neutral")
+    pos = spec.get("capi_pos", padrao)
+    if pos == "topo": x, y, sc = 965, 560, 0.34
+    elif pos == "centro": x, y, sc = 780, 1380, 0.7
+    else: x, y, sc = (780, 1520, 0.42) if alto else (780, 1470, 0.5)
+    shake = clamp(1 - (lt - S * 0.7) / 0.6) if (ativo and humor == "susto") else 0
+    capi(c, x, y, sc, gt, mood, shake=shake,
+         arms_up=(ativo and humor == "comemora"), wave=(humor == "tchau"))
+
+
+def pill_topo(c, spec, lt):
+    p = spec.get("selo")
+    if not p: return
+    txt = p["texto"] if isinstance(p, dict) else p
+    col = cor(p.get("cor") if isinstance(p, dict) else None, TINTA)
+    fg = TINTA if col == LIMAO else BRANCO
+    pop(c, lt, 0.05, 260, 560, lambda: pill(c, txt.upper(), LX, 520, 36, bg=col, fg=fg))
+
+
+# ---------------- modelos ----------------
+
+def m_gancho(spec, ctl):
+    peq = spec.get("pequeno", [])
+    gr = spec.get("grande", [])
+    dest = spec.get("destaque")
+    selo = spec.get("selo_meio")
+    n = len(peq) + len(gr) + (1 if dest else 0) + (1 if selo else 0)
+    T = Tempo(ctl, n)
+    tp = [T.proximo() for _ in peq]
+    ts = T.proximo() if selo else None
+    tg = [T.proximo() for _ in gr]
+    td = T.proximo({"em": spec.get("destaque_em", 0.8)}) if dest else None
+    def f(c, lt, gt, *a):
+        y = 560
+        for s, t in zip(peq, tp):
+            sz = fit(c, s.upper(), "xb", 64, CW)
+            slide(c, lt, t, lambda s=s, y=y, sz=sz: text(c, s.upper(), LX, y, sz, CINZA, "xb")); y += 80
+        if selo:
+            yy = y - 20
+            pop(c, lt, ts, LX + 120, yy + 30, lambda: pill(c, selo.upper(), LX, yy, 38, bg=IMPOSTO)); y += 70
+        y += 120
+        allg = [g.upper() for g in gr] + ([dest.upper()] if dest else [])
+        sz = min(fit(c, g, "black", 150, CW) for g in allg) if allg else 150
+        for g, t in zip(gr, tg):
+            slide(c, lt, t, lambda g=g, y=y: text(c, g.upper(), LX, y, sz, TINTA)); y += sz + 4
+        if dest:
+            slide(c, lt, td - 0.05, lambda y=y: highlight_word(c, lt, td + 0.1, dest.upper(), LX, y, sz), dy=40, d=0.3)
+        capi_final(c, spec, lt, gt, td or T.S * 0.8, padrao="centro")
+    return f
+
+
+def m_frase(spec, ctl):
+    linhas = spec.get("linhas", [])
+    dest = spec.get("destaque")
+    cs = spec.get("card")
+    n = len(linhas) + (1 if dest else 0) + (1 if cs else 0)
+    T = Tempo(ctl, n)
+    tc = T.proximo(cs) if cs else None
+    tl = [T.proximo() for _ in linhas]
+    td = T.proximo({"em": spec.get("destaque_em", 0.75)}) if dest else None
+    def f(c, lt, gt, *a):
+        pill_topo(c, spec, lt)
+        y = 760
+        if cs:
+            def crd():
+                ccol = cor(cs.get("cor"), TINTA)
+                card(c, LX, 640, CW, 330)
+                text(c, cs.get("rotulo", "").upper(), LX + 60, 730, 40, CINZA, "xb")
+                vs = fit(c, cs.get("valor", ""), "black", 150, CW - 120)
+                text(c, cs.get("valor", ""), LX + 60, 900, vs, ccol)
+            slide(c, lt, tc, crd)
+            y = 1100
+        mx = 110 if not cs else 92
+        sz = min([fit(c, l.upper(), "black", mx, CW) for l in linhas] or [mx])
+        for s, t in zip(linhas, tl):
+            slide(c, lt, t, lambda s=s, y=y: text(c, s.upper(), LX, y, sz, cor(spec.get("cor_linhas"), TINTA))); y += sz + 16
+        if dest:
+            dc = spec.get("destaque_cor")
+            hl, fg = (cor(dc), BRANCO) if dc in ("alerta", "credito", "imposto") else (LIMAO, TINTA)
+            dsz = min(sz, mx)
+            dl = wrap(c, dest.upper(), "black", dsz, CW - 30)
+            while len(dl) > 2 and dsz > 60:
+                dsz -= 4; dl = wrap(c, dest.upper(), "black", dsz, CW - 30)
+            for k, d in enumerate(dl):
+                yy = y + k * (dsz + 22)
+                slide(c, lt, td + k * 0.15, lambda d=d, yy=yy, k=k: highlight_word(c, lt, td + 0.15 + k * 0.15, d, LX, yy, dsz, col=fg, hl=hl, burst=(k == len(dl) - 1)), dy=40)
+        capi_final(c, spec, lt, gt, T.S, padrao="baixo", alto=bool(cs))
+    return f
+
+
+def badge_titulo(c, num, titulo, y=560):
+    x = LX
+    if num:
+        c.arc(LX + 50, y, 50, 0, 2 * math.pi); c.set_source_rgb(*TINTA); c.fill()
+        text(c, str(num), LX + 50, y + 24, 66, LIMAO, "black", anchor="c"); x = LX + 125
+    sz = fit(c, titulo.upper(), "black", 72, RX - x - (130 if True else 0))
+    text(c, titulo.upper(), x, y + 26, sz)
+
+
+def m_conta(spec, ctl):
+    linhas = spec.get("linhas", [])
+    nota = spec.get("nota")
+    tit = spec.get("titulo")
+    T = Tempo(ctl, len(linhas) + (1 if nota else 0))
+    tl = [T.proximo(l) for l in linhas]
+    tn = T.proximo() if nota else None
+    rows_h = [150 if not l.get("total") else 165 for l in linhas]
+    def f(c, lt, gt, *a):
+        top = 520
+        if tit:
+            slide(c, lt, 0.05, lambda: badge_titulo(c, spec.get("numero"), tit)); top = 680
+        else:
+            pill_topo(c, spec, lt); top = 660
+        h = sum(rows_h) + 80
+        if tl and lt >= tl[0] - 0.15:
+            slide(c, lt, tl[0] - 0.15, lambda: card(c, LX, top, CW, h), d=0.35)
+        y = top + 120
+        for l, t, rh in zip(linhas, tl, rows_h):
+            col = cor(l.get("cor"), TINTA)
+            def row(l=l, y=y, col=col, t=t):
+                if l.get("total"):
+                    c.set_source_rgba(0, 0, 0, 0.15); c.rectangle(LX + 60, y - 90, CW - 120, 5); c.fill()
+                    sz = fit(c, l["rotulo"], "black", 70, CW * 0.6)
+                    highlight_word(c, lt, t + 0.2, l["rotulo"], LX + 60, y + 15, sz)
+                    text(c, l.get("valor", ""), RX - 60, y + 15, sz, TINTA, "black", anchor="r")
+                else:
+                    sz = fit(c, l["rotulo"], "xb", 62, CW * 0.6)
+                    text(c, l["rotulo"], LX + 60, y, sz, col, "xb")
+                    text(c, l.get("valor", ""), RX - 60, y, 62, col, "black", anchor="r")
+            if lt >= t: slide(c, lt, t, row, dy=30)
+            y += rh
+        if nota:
+            ncol = cor(spec.get("nota_cor"), CREDITO)
+            pop(c, lt, tn, LX + 250, top + h + 70, lambda: pill(c, nota, LX, top + h + 35, 34, bg=ncol))
+        capi_final(c, spec, lt, gt, T.S, padrao="topo" if tit else "baixo", alto=True)
+    return f
+
+
+def m_comparacao(spec, ctl):
+    tit = spec.get("titulo", [])
+    barras = spec.get("barras", [])[:3]
+    T = Tempo(ctl, len(tit) + 1)
+    tt = [T.proximo() for _ in tit]
+    tb = T.proximo({"em": spec.get("barras_em", 0.6)})
+    def f(c, lt, gt, *a):
+        pill_topo(c, spec, lt)
+        y = 700
+        sz = min([fit(c, s.upper(), "black", 84, CW) for s in tit] or [84])
+        for s, t in zip(tit, tt):
+            slide(c, lt, t, lambda s=s, y=y: text(c, s.upper(), LX, y, sz)); y += sz + 16
+        p = eo(prog(lt, tb, 0.9))
+        if p > 0 and barras:
+            n = len(barras); gap = 40; bw = (CW - 80 - gap * (n - 1)) / n
+            base, maxh = 1470, 1470 - y - 40
+            vmax = max(b["valor"] for b in barras)
+            for k, b in enumerate(barras):
+                x = LX + 40 + k * (bw + gap)
+                h = max(40, maxh * b["valor"] / vmax) * p
+                col = cor(b.get("cor"), CREDITO)
+                rrect(c, x, base - h, bw, h, 26); c.set_source_rgb(*col); c.fill()
+                txt = b.get("texto", str(b["valor"]))
+                if p > 0.5:
+                    s2 = fit(c, txt, "black", 64, bw - 20)
+                    text(c, txt, x + bw / 2, base - h + s2 + 20, s2, BRANCO, "black", anchor="c", a=clamp((p - 0.5) * 2))
+                text(c, b.get("rotulo", ""), x + bw / 2, base + 60, 44, col, "xb", anchor="c")
+        capi_final(c, spec, lt, gt, T.S, padrao="topo")
+    return f
+
+
+def m_passos(spec, ctl):
+    passos = spec.get("passos", [])[:4]
+    tit = spec.get("titulo"); risc = spec.get("riscado")
+    T = Tempo(ctl, len(passos) + 1)
+    tt = T.proximo()
+    tp = [T.proximo(p) for p in passos]
+    def f(c, lt, gt, *a):
+        pill_topo(c, spec, lt)
+        y = 700
+        if risc:
+            def r():
+                sz = fit(c, risc.upper(), "black", 92, CW - 40)
+                x, w = text(c, risc.upper(), LX, y, sz)
+                ps = eo(prog(lt, tt + 0.4, 0.35))
+                if ps > 0:
+                    c.set_source_rgb(*ALERTA); c.set_line_width(14); c.set_line_cap(cairo.LINE_CAP_ROUND)
+                    c.move_to(LX - 10, y - sz * 0.35); c.line_to(LX - 10 + (w + 20) * ps, y - sz * 0.35); c.stroke()
+            slide(c, lt, 0.15, r); y += 110
+        if tit:
+            szt = fit(c, tit.upper(), "black", 92, CW)
+            slide(c, lt, tt, lambda y=y: text(c, tit.upper(), LX, y, szt, ALERTA if risc else TINTA), dy=30); y += 60
+        y += 40
+        for k, (p, t) in enumerate(zip(passos, tp)):
+            lab = p["texto"] if isinstance(p, dict) else p
+            fill = LIMAO if k == len(passos) - 1 else BRANCO
+            def st(lab=lab, y=y, k=k, fill=fill):
+                card(c, LX, y, CW, 140, 36, fill=fill)
+                c.arc(LX + 75, y + 70, 42, 0, 2 * math.pi); c.set_source_rgb(*TINTA); c.fill()
+                text(c, str(k + 1), LX + 75, y + 90, 54, BRANCO, "black", anchor="c")
+                s2 = fit(c, lab, "xb", 60, CW - 190)
+                text(c, lab, LX + 145, y + 70 + s2 * 0.36, s2, TINTA, "xb")
+            if lt >= t: slide(c, lt, t, st, dy=40)
+            y += 175
+        capi_final(c, spec, lt, gt, T.S, padrao="baixo", alto=True)
+    return f
+
+
+def m_linha_tempo(spec, ctl):
+    itens = spec.get("itens", [])[:5]
+    tit = spec.get("titulo")
+    T = Tempo(ctl, len(itens) + 1)
+    tt = T.proximo()
+    ti = [T.proximo(i) for i in itens]
+    def f(c, lt, gt, *a):
+        pill_topo(c, spec, lt)
+        y0 = 560
+        if tit:
+            szt = fit(c, tit.upper(), "black", 84, CW - 150)
+            slide(c, lt, tt, lambda: text(c, tit.upper(), LX, 700, szt)); y0 = 790
+        step = min(150, (1480 - y0) / max(1, len(itens)))
+        # trilho
+        if ti and lt >= ti[0]:
+            last = max(k for k, t in enumerate(ti) if lt >= t)
+            p = eo(prog(lt, ti[last], 0.4))
+            yend = y0 + 40 + step * (last - 1 + p) if last > 0 else y0 + 40
+            c.set_source_rgb(*TINTA); c.set_line_width(8)
+            c.move_to(LX + 40, y0 + 40); c.line_to(LX + 40, max(y0 + 40, yend)); c.stroke()
+        for k, (it, t) in enumerate(zip(itens, ti)):
+            y = y0 + 40 + k * step
+            col = cor(it.get("cor"), LIMAO)
+            def row(it=it, y=y, col=col):
+                c.arc(LX + 40, y, 26, 0, 2 * math.pi); c.set_source_rgb(*col); c.fill_preserve()
+                c.set_source_rgb(*TINTA); c.set_line_width(6); c.stroke()
+                text(c, it["ano"], LX + 95, y + 22, 64, TINTA, "black")
+                s2 = fit(c, it["texto"], "xb", 44, CW - 330, 28)
+                text(c, it["texto"], LX + 300, y + 16, s2, CINZA, "xb")
+            if lt >= t: slide(c, lt, t, row, dy=24)
+        capi_final(c, spec, lt, gt, T.S, padrao="topo")
+    return f
+
+
+def m_cta(spec, ctl):
+    grande = spec.get("grande", "SEGUE")
+    linhas = spec.get("linhas", [])
+    prox = spec.get("proximo")
+    T = Tempo(ctl, len(linhas) + 2)
+    tg = T.proximo()
+    tl = [T.proximo() for _ in linhas]
+    tp = T.proximo() if prox else None
+    def f(c, lt, gt, *a):
+        sz = fit(c, grande.upper(), "black", 230, CW)
+        pop(c, lt, tg, W / 2, 760, lambda: highlight_word(c, lt, tg + 0.2, grande.upper(), LX, 820, sz))
+        y = 960
+        s2 = min([fit(c, l.upper(), "black", 76, CW) for l in linhas] or [76])
+        for l, t in zip(linhas, tl):
+            slide(c, lt, t, lambda l=l, y=y: text(c, l.upper(), LX, y, s2)); y += s2 + 14
+        if prox:
+            yy = y - 20
+            def nxt():
+                font(c, "xb", 42)
+                pw, ph = pill(c, prox.upper(), LX, yy, 42 if tw(c, prox.upper()) < 700 else 34)
+                ax = LX + pw + 30; ay = yy + ph / 2 + math.sin(gt * 8) * 4
+                c.set_source_rgb(*TINTA); c.set_line_width(12); c.set_line_cap(cairo.LINE_CAP_ROUND)
+                c.move_to(ax, ay); c.line_to(ax + 60, ay); c.stroke()
+                c.move_to(ax + 35, ay - 25); c.line_to(ax + 60, ay); c.line_to(ax + 35, ay + 25); c.stroke()
+            pop(c, lt, tp, LX + 300, yy + 45, nxt)
+        capi(c, 760, 1400, 0.62, gt, "happy", wave=True)
+    return f
+
+
+MODELOS = {"gancho": m_gancho, "frase": m_frase, "conta": m_conta, "comparacao": m_comparacao,
+           "passos": m_passos, "linha_tempo": m_linha_tempo, "cta": m_cta}
+
+
+def make_header(ep):
+    selo = ep.get("selo", "").upper()
+    def header(c, gt):
+        pill(c, "REFORMA TRIBUTÁRIA", 80, 280, 30)
+        if selo:
+            font(c, "xb", 30)
+            pw = tw(c, "REFORMA TRIBUTÁRIA") + 42
+            pill(c, selo, 80 + pw + 14, 280, 30, bg=LIMAO, fg=TINTA)
+    return header
+
+
+def build(ep, TL):
+    return [MODELOS[s["tipo"]](s, TL[i]) for i, s in enumerate(ep["cenas"])], make_header(ep)
+
+
+def capa(ep, path):
+    """Imagem de capa 1080x1920 (jpg)."""
+    cp = ep.get("capa", {})
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
+    CUR["scene"] = 1; CUR["lt"] = 5
+    background(c, 0); make_header(ep)(c, 0)
+    linhas = [l.upper() for l in cp.get("linhas", [])]
+    dest = cp.get("destaque", "").upper()
+    allt = linhas + ([dest] if dest else [])
+    sz = min([fit(c, s, "black", 160, CW) for s in allt] or [150])
+    y = 640
+    for l in linhas:
+        text(c, l, LX, y, sz); y += sz + 8
+    if dest:
+        highlight_word(c, 99, 0, dest, LX, y, sz, burst=False); y += sz
+    capi(c, W / 2, 1380, 0.95, 0.3, HUMOR.get(cp.get("capi", "susto"), "shock"))
+    surf.write_to_png(path + ".png")
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path + ".png", "-q:v", "3", path], check=True)
+    os.remove(path + ".png")

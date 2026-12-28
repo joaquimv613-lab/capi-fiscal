@@ -1,0 +1,28 @@
+# Pauta de temas
+
+O pauteiro pega o primeiro tema `[ ]` de cima pra baixo (ou uma ideia de `pauta/ideias.md`, que tem prioridade),
+e o publicador marca `[x]` com a data quando o vídeo for agendado.
+Joaquim pode reordenar, apagar ou acrescentar temas à vontade.
+
+- [x] Precificação parte 1: o imposto vai pra fora do preço (postado manualmente, dez/2026)
+- [x] Precificação parte 2: a conta na prática (postado manualmente, dez/2026)
+- [x] Precificação parte 3: a transição de 2027 e 2028 (episodios/ep03-transicao.json, 2026-12-27)
+- [ ] CBS e IBS: o que é o "IVA dual" e por que são dois impostos
+- [ ] Split payment: o imposto separado na hora do pagamento
+- [ ] Crédito amplo: o que passa a gerar crédito na empresa
+- [ ] Imposto Seletivo: o "imposto do pecado" (o que entra e o que não entra)
+- [ ] Cesta básica nacional com alíquota zero
+- [ ] Setores com redução de 60% (saúde, educação e outros)
+- [ ] Profissionais liberais com redução de 30%
+- [ ] Cashback do imposto para famílias de baixa renda
+- [ ] Simples Nacional: continuar no DAS ou pagar IBS/CBS por fora
+- [ ] MEI na reforma: o que muda (e o que não muda)
+- [ ] A nota fiscal nova: os campos de IBS e CBS
+- [ ] Fim do IPI (e a exceção da Zona Franca)
+- [ ] Princípio do destino: o imposto fica onde a mercadoria é consumida
+- [ ] Comitê Gestor do IBS: quem vai cuidar do imposto de estados e municípios
+- [ ] Prestador de serviço: do ISS para o IBS
+- [ ] Aluguel e imóveis na reforma
+- [ ] Alíquota de referência: o que já se sabe sobre o tamanho do imposto
+- [ ] Ressarcimento de créditos: em quanto tempo o dinheiro volta
+- [ ] Checklist de janeiro de 2027 para pequenas empresas

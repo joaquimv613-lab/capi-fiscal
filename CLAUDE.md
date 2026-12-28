@@ -1,0 +1,41 @@
+# Capi Fiscal — fábrica de vídeos
+
+Série de vídeos curtos (TikTok @capfiscal1) sobre a Reforma Tributária, apresentada pela **Capi**, a capivara contadora.
+Dono: Joaquim (trabalha no departamento fiscal de uma contabilidade). Fala português do Brasil, informal.
+
+## Regra de ouro
+**Nada é publicado sem a aprovação do Joaquim.** O vídeo vai para o Metricool aguardando aprovação dele
+(ou como rascunho). Nunca use `createScheduledPost` com publicação automática direta.
+
+## Produção do vídeo do dia (6 agentes, nesta ordem)
+
+Cada etapa tem um agente em `.claude/agents/`. Se os tipos de agente com esses nomes não estiverem disponíveis,
+crie um agente geral e passe para ele o conteúdo do arquivo `.claude/agents/<nome>.md` como instrução.
+Os agentes conversam por arquivos na pasta `trabalho/<data>/` (crie a pasta do dia).
+
+0. Prepare a máquina: `bash kit/setup.sh` (precisa terminar com `SETUP OK`).
+1. **pauteiro** → escolhe o tema em `pauta/temas.md` e escreve `trabalho/<data>/pauta.md`.
+2. **pesquisador** → levanta os fatos com fontes e escreve `trabalho/<data>/fatos.md`.
+3. **roteirista** → escreve `episodios/epNN-slug.json` seguindo `docs/roteiro.md`.
+4. **pesquisador** (de novo, modo revisão) → confere cada número, data e afirmação do roteiro contra `fatos.md`.
+   Se algo não tiver fonte, devolve ao roteirista. Se não der pra resolver, PARE e avise o Joaquim.
+5. **narrador** → gera a prévia (`python3 kit/produzir.py <json> --previa`), confere duração e pronúncia.
+6. **animador** → renderiza o vídeo final, olha o `contato.jpg` e quadros do vídeo, corrige layout se preciso.
+7. **publicador** → sobe o vídeo pro GitHub, agenda no Metricool aguardando aprovação, atualiza a pauta e o
+   histórico, e manda o vídeo pro Joaquim com a legenda.
+
+Ao final, mande para o Joaquim (SendUserFile + SendUserMessage): o vídeo, a capa, a legenda, o horário agendado
+e o link do Metricool, dizendo claramente que **só sai depois que ele aprovar**.
+
+## Dados fixos
+- Metricool: brand/blogId `9339181`, rede `tiktok`, fuso `America/Belem`.
+- Revisor (aprovação): o e-mail do dono da marca, campo `ownerUsername` de `getBrandSettings` no Metricool
+  (não escreva e-mail em arquivo nenhum: o repositório é público).
+- Horário padrão de publicação: **12:00** (America/Belem) do dia da produção.
+- Vídeos públicos: `https://raw.githubusercontent.com/joaquimv613-lab/capi-fiscal/main/videos/<arquivo>`.
+
+## Identidade visual (não mudar sem o Joaquim pedir)
+- Paleta: papel #F6F5F0, tinta #121212, limão #C6F432 (destaque), imposto #FF7A45, crédito #1FA055,
+  alerta #E5383B. Laranja = imposto, verde = crédito/certo, vermelho = erro, limão = palavra-chave.
+- Mascote: Capi (capivara de óculos redondos e gravata borboleta limão), desenhada em `kit/lib.py`.
+- Voz: Kokoro `pm_alex`, velocidade 0.9. Trilha lo-fi e efeitos gerados em `kit/audio.py`.

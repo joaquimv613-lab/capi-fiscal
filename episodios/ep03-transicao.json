@@ -1,0 +1,137 @@
+{
+  "slug": "ep03-transicao",
+  "titulo": "Precificação parte 3: a transição de 2027 e 2028",
+  "selo": "PRECIFICAÇÃO · PARTE 3",
+  "fontes": [
+    "LC 214/2025 (cronograma da transição)",
+    "EC 132/2023"
+  ],
+  "capa": {
+    "linhas": [
+      "SUA NOTA EM 2027"
+    ],
+    "destaque": "2 SISTEMAS",
+    "capi": "susto"
+  },
+  "legenda": "Em 2027 e 2028 a nota mistura o imposto velho e o novo 👀 Entenda como fica seu preço.\n\n#reformatributaria #precificacao #cbs #ibs #icms #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "EM 2027 E 2028"
+      ],
+      "grande": [
+        "SUA NOTA VAI TER"
+      ],
+      "destaque": "DOIS SISTEMAS",
+      "capi": "susto",
+      "fala": [
+        "Em 2027 e 2028, a sua nota vai ter dois sistemas de imposto ao mesmo tempo."
+      ]
+    },
+    {
+      "tipo": "linha_tempo",
+      "titulo": "O caminho até 2033",
+      "itens": [
+        {
+          "ano": "2026",
+          "texto": "ano de teste"
+        },
+        {
+          "ano": "2027",
+          "texto": "CBS no lugar de PIS e Cofins",
+          "cor": "credito"
+        },
+        {
+          "ano": "2029",
+          "texto": "ICMS e ISS começam a cair",
+          "cor": "imposto"
+        },
+        {
+          "ano": "2033",
+          "texto": "só CBS, IBS e IS"
+        }
+      ],
+      "capi": "pensando",
+      "fala": [
+        "2026 foi o ano de teste.",
+        "Em 2027, a CBS entra no lugar do PIS e da Cofins.",
+        "De 2029 a 2032, o ICMS e o ISS vão caindo aos poucos.",
+        "E em 2033, sobra só o sistema novo."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "titulo": "A nota em 2027",
+      "linhas": [
+        {
+          "rotulo": "ICMS",
+          "valor": "por dentro"
+        },
+        {
+          "rotulo": "+ CBS",
+          "valor": "por fora",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "+ IBS",
+          "valor": "0,1%",
+          "cor": "imposto"
+        }
+      ],
+      "nota": "dois jeitos de calcular na mesma nota",
+      "nota_cor": "imposto",
+      "capi": "susto",
+      "fala": [
+        "Na prática, a nota de 2027 mistura os dois.",
+        "O ICMS continua escondido dentro do preço.",
+        "A CBS vem destacada por fora.",
+        "E o IBS entra com uma alíquota pequena, de zero vírgula um por cento."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Seu preço em 2027",
+      "passos": [
+        "Markup com ICMS dentro",
+        "Tira PIS e Cofins da conta",
+        "Soma a CBS por fora"
+      ],
+      "capi": "comemora",
+      "fala": [
+        "Então o preço de 2027 tem três passos.",
+        "Monta o markup ainda com o ICMS dentro.",
+        "Tira o PIS e a Cofins, que deixaram de existir.",
+        "E soma a CBS por fora, no final."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Simples Nacional",
+        "cor": "tinta"
+      },
+      "linhas": [
+        "No Simples,",
+        "o DAS continua."
+      ],
+      "destaque": "Mas o cliente olha o crédito",
+      "capi": "pensando",
+      "fala": [
+        "Se a empresa é do Simples, o DAS continua.",
+        "Mas o seu cliente vai olhar quanto crédito a sua nota gera."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "a Capi explica",
+        "a reforma todo dia"
+      ],
+      "fala": [
+        "Segue a Capi pra entender a reforma, um pedaço por dia."
+      ]
+    }
+  ]
+}
