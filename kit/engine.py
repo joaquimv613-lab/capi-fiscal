@@ -6,7 +6,7 @@ aparecem ao longo da fala da cena; "em" (0 a 1) num elemento fixa o momento.
 import math
 from lib import *
 
-COR = {"tinta": TINTA, "cinza": CINZA, "limao": LIMAO, "imposto": IMPOSTO,
+COR = {"tinta": TINTA, "cinza": CINZA, "limao": DESTAQUE, "destaque": DESTAQUE, "imposto": IMPOSTO,
        "credito": CREDITO, "alerta": ALERTA, "branco": BRANCO}
 # humor do roteiro -> rosto depois do momento forte; ANTES = rosto até lá; OBJETO = gesto/objeto na mão
 HUMOR = {"normal": "neutral", "feliz": "happy", "susto": "shock", "pensando": "think",
@@ -68,10 +68,11 @@ def capi_final(c, spec, lt, gt, S, padrao="baixo", alto=False):
     ativo = lt > t_at
     mood = mood_fim if ativo else ANTES.get(humor, "neutral")
     pos = spec.get("capi_pos", padrao)
-    look = (-1.0, -0.7)
-    if pos == "topo": x, y, sc = 965, 560, 0.34; look = (-1.0, 0.4)
-    elif pos == "centro": sc = 0.7; x, y = 780, FY - 212 * sc
-    else: sc = 0.42 if alto else 0.5; x, y = 780, FY - 212 * sc
+    look = (-1.0, -0.8)
+    # a Capi é a protagonista: sempre em pé no chão; "centro" = grande, em primeiro plano
+    if pos == "centro": sc = 1.2; x = W / 2 + 20; look = (-0.4, -1.0)
+    else: sc = 0.74; x = 800
+    y = FY - 212 * sc
     react = clamp((lt - t_at) / 0.35) if ativo else 0
     shake = clamp(1 - (lt - t_at) / 0.6) if (ativo and humor in ("susto", "eita")) else 0
     capi(c, x, y, sc, gt, mood, shake=shake, look=look, react=react if react < 1 else 0,
@@ -128,7 +129,7 @@ def m_gancho(spec, ctl):
         allg = [g.upper() for g in gr] + ([dest.upper()] if dest else [])
         sz = min(fit(c, g, "black", 150, CW) for g in allg) if allg else 150
         for g, t in zip(gr, tg):
-            slide(c, lt, t, lambda g=g, y=y: text(c, g.upper(), LX, y, sz, TINTA)); y += sz + 4
+            slide(c, lt, t, lambda g=g, y=y: text(c, g.upper(), LX, y, sz, TINTA), giro="x"); y += sz + 4
         if dest:
             slide(c, lt, td - 0.05, lambda y=y: highlight_word(c, lt, td + 0.1, dest.upper(), LX, y, sz), dy=40, d=0.3)
         capi_final(c, spec, lt, gt, td or T.S * 0.8, padrao="centro")
@@ -154,7 +155,7 @@ def m_frase(spec, ctl):
                 text(c, cs.get("rotulo", "").upper(), LX + 60, 730, 40, CINZA, "xb")
                 vs = fit(c, cs.get("valor", ""), "black", 150, CW - 120)
                 text(c, cs.get("valor", ""), LX + 60, 900, vs, ccol)
-            slide(c, lt, tc, crd)
+            slide(c, lt, tc, crd, giro="y")
             y = 1100
         mx = 110 if not cs else 92
         sz = min([fit(c, l.upper(), "black", mx, CW) for l in linhas] or [mx])
@@ -199,7 +200,7 @@ def m_conta(spec, ctl):
             pill_topo(c, spec, lt); top = 660
         h = sum(rows_h) + 80
         if tl and lt >= tl[0] - 0.15:
-            slide(c, lt, tl[0] - 0.15, lambda: card(c, LX, top, CW, h), d=0.35)
+            slide(c, lt, tl[0] - 0.15, lambda: card(c, LX, top, CW, h), d=0.35, giro="y")
         y = top + 120
         for l, t, rh in zip(linhas, tl, rows_h):
             col = cor(l.get("cor"), TINTA)
@@ -213,7 +214,7 @@ def m_conta(spec, ctl):
                     sz = fit(c, l["rotulo"], "xb", 62, CW * 0.6)
                     text(c, l["rotulo"], LX + 60, y, sz, col, "xb")
                     text(c, l.get("valor", ""), RX - 60, y, 62, col, "black", anchor="r")
-            if lt >= t: slide(c, lt, t, row, dy=30)
+            if lt >= t: slide(c, lt, t, row, dy=30, giro="x")
             y += rh
         if nota:
             ncol = cor(spec.get("nota_cor"), CREDITO)
@@ -284,7 +285,7 @@ def m_passos(spec, ctl):
                 text(c, str(k + 1), LX + 75, y + 90, 54, BRANCO, "black", anchor="c", depth=False)
                 s2 = fit(c, lab, "xb", 60, CW - 190)
                 text(c, lab, LX + 145, y + 70 + s2 * 0.36, s2, TINTA, "xb")
-            if lt >= t: slide(c, lt, t, st, dy=40)
+            if lt >= t: slide(c, lt, t, st, dy=40, giro="y" if k % 2 == 0 else "x")
             y += 175
         capi_final(c, spec, lt, gt, T.S, padrao="baixo", alto=True)
     return f
@@ -321,7 +322,7 @@ def m_linha_tempo(spec, ctl):
                 text(c, it["ano"], LX + 95, y + 22, 64, TINTA, "black", depth=True)
                 s2 = fit(c, it["texto"], "xb", 44, CW - 330, 28)
                 text(c, it["texto"], LX + 300, y + 16, s2, CINZA, "xb")
-            if lt >= t: slide(c, lt, t, row, dy=24)
+            if lt >= t: slide(c, lt, t, row, dy=24, giro="x")
         capi_final(c, spec, lt, gt, T.S, padrao="topo")
     return f
 
@@ -351,7 +352,7 @@ def m_cta(spec, ctl):
                 c.move_to(ax, ay); c.line_to(ax + 60, ay); c.stroke()
                 c.move_to(ax + 35, ay - 25); c.line_to(ax + 60, ay); c.line_to(ax + 35, ay + 25); c.stroke()
             pop(c, lt, tp, LX + 300, yy + 45, nxt)
-        capi(c, 760, FY - 212 * 0.62, 0.62, gt, "happy", wave=True)
+        capi(c, W / 2 + 20, FY - 212 * 1.1, 1.1, gt, "happy", wave=True, look=(-0.3, -1.0))
     return f
 
 
@@ -371,6 +372,8 @@ def make_header(ep):
 
 
 def build(ep, TL):
+    CUR["legenda"] = ep.get("legenda_na_tela", True) is not False   # "legenda" do episódio é o texto do post
+    CUR["legenda_cenas"] = [s.get("legenda", True) for s in ep["cenas"]]
     return [MODELOS[s["tipo"]](s, TL[i]) for i, s in enumerate(ep["cenas"])], make_header(ep)
 
 

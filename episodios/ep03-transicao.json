@@ -52,7 +52,7 @@
           "texto": "só CBS, IBS e IS"
         }
       ],
-      "capi": "pensando",
+      "capi": "apontando",
       "fala": [
         "2026 foi o ano de teste.",
         "Em 2027, a CBS entra no lugar do PIS e da Cofins.",
@@ -81,7 +81,7 @@
       ],
       "nota": "dois jeitos de calcular na mesma nota",
       "nota_cor": "imposto",
-      "capi": "susto",
+      "capi": "nota",
       "fala": [
         "Na prática, a nota de 2027 mistura os dois.",
         "O ICMS continua escondido dentro do preço.",
@@ -97,7 +97,7 @@
         "Tira PIS e Cofins da conta",
         "Soma a CBS por fora"
       ],
-      "capi": "comemora",
+      "capi": "calculadora",
       "fala": [
         "Então o preço de 2027 tem três passos.",
         "Monta o markup ainda com o ICMS dentro.",
@@ -116,7 +116,7 @@
         "o DAS continua."
       ],
       "destaque": "Mas o cliente olha o crédito",
-      "capi": "pensando",
+      "capi": "piscadinha",
       "fala": [
         "Se a empresa é do Simples, o DAS continua.",
         "Mas o seu cliente vai olhar quanto crédito a sua nota gera."
