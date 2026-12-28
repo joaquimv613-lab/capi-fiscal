@@ -1,0 +1,136 @@
+{
+  "slug": "ep01-precificacao-por-fora",
+  "titulo": "Precificação parte 1: o imposto vai pra fora do preço",
+  "selo": "PRECIFICAÇÃO · PARTE 1",
+  "fontes": [
+    "LC 87/1996, art. 13, § 1º, I (ICMS integra a própria base)",
+    "CF, art. 155, § 2º, XII, \"i\"",
+    "Receita Federal, Cartilha CBS (atualizada em 16/12/2026), seções 01 e 02",
+    "Lei 10.637/2002, art. 1º; DL 1.598/1977, art. 12, § 5º (PIS e Cofins sobre a receita)",
+    "EC 132/2023 (CF art. 156-A, § 1º, IX; art. 195, § 17; ADCT arts. 126, 127 e 129)",
+    "LC 214/2025, art. 12, § 2º, I"
+  ],
+  "capa": {
+    "linhas": [
+      "Imposto escondido"
+    ],
+    "destaque": "no seu preço",
+    "capi": "eita"
+  },
+  "legenda": "Tem imposto escondido dentro do seu preço.\nCom a reforma, a CBS e o IBS vêm por fora, separados na nota.\nA Capi explica o que muda no jeito de formar preço.\n\n#reformatributaria #precificacao #cbs #ibs #icms #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "No seu preço"
+      ],
+      "grande": [
+        "Tem imposto"
+      ],
+      "destaque": "escondido",
+      "capi": "duvida",
+      "fala": [
+        "Tem imposto escondido dentro do seu preço, e a reforma vai tirar ele de lá, aos poucos."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Hoje",
+        "cor": "tinta"
+      },
+      "linhas": [
+        "ICMS, PIS e Cofins"
+      ],
+      "destaque": "Embutidos no preço",
+      "destaque_cor": "imposto",
+      "capi": "apontando",
+      "fala": [
+        "Hoje, o ICMS, o PIS e a Cofins vêm embutidos no preço.",
+        "O cliente paga um valor só, e o imposto já está lá dentro.",
+        "O ICMS entra até no cálculo dele mesmo."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "titulo": "No modelo novo",
+      "linhas": [
+        {
+          "rotulo": "Preço",
+          "valor": "você define"
+        },
+        {
+          "rotulo": "+ CBS",
+          "valor": "por fora",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "+ IBS",
+          "valor": "por fora",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "Total",
+          "valor": "cliente paga",
+          "total": true
+        }
+      ],
+      "nota": "separados na nota",
+      "nota_cor": "limao",
+      "capi": "nota",
+      "fala": [
+        "No modelo novo, é o contrário.",
+        "A empresa define o valor da mercadoria, e a CBS e o IBS vêm somados em cima, separados na nota.",
+        "Nenhum dos dois entra no próprio cálculo, nem no do outro."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Formar o preço",
+      "riscado": "CBS e IBS dentro do markup",
+      "passos": [
+        "Markup sem CBS e IBS",
+        "Chega no seu preço",
+        "Soma CBS e IBS por fora"
+      ],
+      "capi": "calculadora",
+      "fala": [
+        "E isso muda o jeito de formar preço.",
+        "Hoje, o imposto embutido entra no markup, junto com despesas e lucro.",
+        "No modelo novo, a CBS e o IBS ficam fora do markup.",
+        "Você forma o preço sem eles, e soma os dois por fora."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Quando começa",
+        "cor": "tinta"
+      },
+      "linhas": [
+        "CBS e IBS por fora",
+        "em 2027"
+      ],
+      "destaque": "ICMS e ISS só saem em 2033",
+      "destaque_cor": "imposto",
+      "capi": "pensando",
+      "fala": [
+        "Esse jeito por fora começa em 2027, com a CBS e um pouquinho de IBS.",
+        "O ICMS e o ISS continuam embutidos no preço até saírem de vez, em 2033."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "na parte 2",
+        "a Capi faz a conta"
+      ],
+      "proximo": "PARTE 2: A CONTA",
+      "fala": [
+        "Na parte 2, a Capi faz a conta com um exemplo.",
+        "Segue a Capi pra não perder."
+      ]
+    }
+  ]
+}

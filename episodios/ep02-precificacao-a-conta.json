@@ -1,0 +1,180 @@
+{
+  "slug": "ep02-precificacao-a-conta",
+  "titulo": "Precificação parte 2: a conta na prática (exemplo por dentro x por fora)",
+  "selo": "PRECIFICAÇÃO · PARTE 2",
+  "fontes": [
+    "Exemplo fictício: imposto de exemplo, sem alíquota real (conta conferida no fatos.md: 100 = 80 + 20; 20/80 = 25%; 100 + 25% = 125)",
+    "LC 87/1996, art. 13, § 1º, I (por dentro)",
+    "EC 132/2023 (CF art. 156-A, § 1º, IX; art. 195, § 17) e LC 214/2025, art. 12, § 2º, I (por fora)",
+    "Receita Federal, Cartilha CBS (atualizada em 16/12/2026)"
+  ],
+  "capa": {
+    "linhas": [
+      "Exemplo: 20% ou 25%"
+    ],
+    "destaque": "qual é maior?",
+    "capi": "calculadora"
+  },
+  "legenda": "Num exemplo, 20% de imposto por dentro ou 25% por fora: qual é maior?\nA Capi faz a conta e mostra o erro de somar o imposto novo em cima do preço de hoje.\nOs números são de exemplo, não são alíquotas reais.\n\n#reformatributaria #precificacao #impostoporfora #cbs #ibs #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "20% por dentro"
+      ],
+      "selo_meio": "Exemplo",
+      "grande": [
+        "ou 25% por fora?"
+      ],
+      "destaque": "Qual é maior?",
+      "capi": "duvida",
+      "fala": [
+        "Num exemplo, vinte por cento de imposto por dentro, ou vinte e cinco por fora.",
+        "Qual é maior?"
+      ]
+    },
+    {
+      "tipo": "conta",
+      "numero": 1,
+      "titulo": "Por dentro · exemplo",
+      "linhas": [
+        {
+          "rotulo": "Preço",
+          "valor": "R$ 100"
+        },
+        {
+          "rotulo": "Imposto 20%",
+          "valor": "R$ 20",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "Sobra pra empresa",
+          "valor": "R$ 80",
+          "cor": "credito",
+          "total": true
+        }
+      ],
+      "nota": "imposto de exemplo",
+      "nota_cor": "imposto",
+      "capi": "calculadora",
+      "fala": [
+        "Vamos supor um produto de cem reais, com um imposto de exemplo.",
+        "Por dentro, ele já está escondido no preço.",
+        "São vinte de imposto, e sobram oitenta pra empresa."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Exemplo · por fora",
+        "cor": "imposto"
+      },
+      "card": {
+        "rotulo": "preço + imposto",
+        "valor": "R$ 80 + R$ 20",
+        "cor": "imposto"
+      },
+      "linhas": [
+        "Cliente paga"
+      ],
+      "destaque": "R$ 100",
+      "capi": "nota",
+      "fala": [
+        "Agora por fora, com o mesmo imposto em reais.",
+        "Oitenta de preço, mais vinte em cima, separados na nota.",
+        "O cliente paga os mesmos cem."
+      ]
+    },
+    {
+      "tipo": "comparacao",
+      "selo": {
+        "texto": "Exemplo",
+        "cor": "imposto"
+      },
+      "titulo": [
+        "Os mesmos R$ 20"
+      ],
+      "barras": [
+        {
+          "rotulo": "20% de 100",
+          "valor": 20,
+          "texto": "R$ 20",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "25% de 80",
+          "valor": 20,
+          "texto": "R$ 20",
+          "cor": "imposto"
+        }
+      ],
+      "capi": "apontando",
+      "fala": [
+        "São os mesmos vinte reais.",
+        "Só que, por fora, a conta é sobre oitenta, não sobre cem.",
+        "Base menor, percentual maior.",
+        "Mas não é imposto maior."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "numero": 2,
+      "titulo": "O erro · exemplo",
+      "linhas": [
+        {
+          "rotulo": "Preço de hoje",
+          "valor": "R$ 100"
+        },
+        {
+          "rotulo": "+ 25%",
+          "valor": "R$ 25",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "Total",
+          "valor": "R$ 125",
+          "cor": "alerta",
+          "total": true
+        }
+      ],
+      "nota": "imposto contado duas vezes",
+      "nota_cor": "alerta",
+      "capi": "eita",
+      "fala": [
+        "Agora, o erro caro.",
+        "Pegar os cem, que já tinham imposto dentro, e somar vinte e cinco por cento.",
+        "Dá cento e vinte e cinco, imposto contado duas vezes."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "O certo · exemplo",
+        "cor": "credito"
+      },
+      "linhas": [
+        "Tira o que saiu,",
+        "R$ 80 + 25%"
+      ],
+      "destaque": "= R$ 100",
+      "destaque_cor": "credito",
+      "capi": "piscadinha",
+      "fala": [
+        "O certo é tirar do preço o imposto que saiu, e depois somar o novo por fora."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "na parte 3",
+        "quais saem em 2027"
+      ],
+      "proximo": "PARTE 3: A TRANSIÇÃO",
+      "fala": [
+        "Na vida real, nem todo imposto sai de uma vez.",
+        "Na parte 3, a Capi mostra quais saem em 2027."
+      ]
+    }
+  ]
+}

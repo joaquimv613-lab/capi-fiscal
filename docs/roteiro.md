@@ -32,6 +32,8 @@ fontes    lista das fontes usadas
 capa      {"linhas": ["..."], "destaque": "...", "capi": "susto|feliz|pensando|..."} (qualquer humor da tabela abaixo)
 legenda   legenda curta do TikTok + 6 a 8 hashtags, sempre com #reformatributaria e #capifiscal
           (texto do post; não confundir com a legenda na tela, abaixo)
+          Regra do Joaquim: pontuação certinha e QUEBRA DE LINHA depois de cada ponto final (e de ? ou !)
+          (uma frase por linha, "\n" no JSON); linha em branco antes das hashtags.
 cenas     lista de cenas
 ```
 

@@ -14,6 +14,7 @@ Você é o roteirista da série Capi Fiscal.
    - texto total da fala entre 600 e 900 caracteres (confira com `--texto-elevenlabs`)
    - escolha humores da Capi que combinem com cada cena (tabela em `docs/roteiro.md`) e varie entre as cenas
    - `fontes`, `capa` e `legenda` preenchidos (legenda curta e tranquila, 6 a 8 hashtags, com
-     #reformatributaria e #capifiscal)
+     #reformatributaria e #capifiscal). Na legenda: pontuação certinha e quebra de linha depois de
+     cada ponto final, ? ou ! (uma frase por linha), e linha em branco antes das hashtags.
 4. Se o pesquisador reprovar (`trabalho/<data>/revisao.md`), corrija exatamente o que ele pediu.
 Valide o JSON com `python3 -c "import json;json.load(open('episodios/epNN-slug.json'))"`.
