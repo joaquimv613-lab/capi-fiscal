@@ -64,10 +64,12 @@ def narrar_externa(ep, out, audio, palavras):
     frases = texto_elevenlabs(ep)
     ntok = [len(f.split()) for f in frases]
     total_audio = len(a) / sr
+    wsp = None
     if sum(ntok) == len(words):
-        spans, k = [], 0
+        spans, k, wsp = [], 0, []
         for n in ntok:
-            spans.append((words[k]["start"], words[k + n - 1]["end"])); k += n
+            spans.append((words[k]["start"], words[k + n - 1]["end"]))
+            wsp.append([(LEAD + w["start"], LEAD + w["end"]) for w in words[k:k + n]]); k += n
     else:  # contagem não bateu: divide pelo tamanho do texto
         print(f"AVISO: {len(words)} palavras no áudio x {sum(ntok)} no roteiro; usando proporção", file=sys.stderr)
         tot = sum(len(f) for f in frases); t = 0; spans = []
@@ -78,7 +80,11 @@ def narrar_externa(ep, out, audio, palavras):
         sents = []
         for frase in cena["fala"]:
             s, e = spans[k]; k += 1
-            sents.append({"text": frase, "start": LEAD + s, "dur": e - s})
+            sent = {"text": frase, "start": LEAD + s, "dur": e - s}
+            pal = frase.split()
+            if wsp and len(wsp[k - 1]) == len(pal):   # tempos reais de cada palavra (legenda)
+                sent["words"] = [[w, round(t0, 3), round(t1, 3)] for w, (t0, t1) in zip(pal, wsp[k - 1])]
+            sents.append(sent)
         tl.append({"start": sents[0]["start"], "end": 0, "sents": sents})
     for i in range(len(tl) - 1):
         tl[i]["end"] = tl[i + 1]["start"]

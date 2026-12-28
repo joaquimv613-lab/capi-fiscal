@@ -39,9 +39,12 @@ diária. Ele pesquisa e testa melhorias de gráfico num branch e só entra no `m
 A produção diária usa sempre o que está no `main`.
 
 ## Identidade visual (não mudar sem o Joaquim pedir)
-- Paleta: papel #F6F5F0, tinta #121212, limão #C6F432 (destaque), imposto #FF7A45, crédito #1FA055,
-  alerta #E5383B. Laranja = imposto, verde = crédito/certo, vermelho = erro, limão = palavra-chave.
-- Mascote: Capi (capivara de óculos redondos e gravata borboleta limão), desenhada em `kit/lib.py`.
+- Paleta "creme e âmbar" (escolhida pelo Joaquim em 27/12/2026): papel #FBF4EA (creme), tinta #23180F (marrom-café),
+  cinza #7A6A5A, destaque âmbar #FFB547, imposto #B8400F (terracota escuro), crédito #2E9E6A, alerta #C81D25,
+  confete rosa #F28FAD. Âmbar = palavra-chave/marca, terracota = imposto, verde = crédito/certo, vermelho = erro.
+  No JSON a cor "limao" continua valendo e significa o destaque âmbar (também aceita "destaque").
+- Mascote: Capi (capivara de massinha, óculos redondos e gravata borboleta âmbar), desenhada em `kit/lib.py`.
+  Ela é a protagonista: fica grande, em pé no chão espelhado, fala com a boca sincronizada e tem legenda embaixo.
 - Voz oficial: ElevenLabs "Jonas" (voice_id `wTABSOIKENuRDeLiHYDF`, modelo eleven_v4), escolhida pelo Joaquim.
   Reserva quando o ElevenLabs não estiver disponível: Kokoro `pm_alex`, velocidade 0.9 (veja `.claude/agents/narrador.md`).
 - Trilha lo-fi e efeitos gerados em `kit/audio.py`.
