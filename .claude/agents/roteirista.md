@@ -10,7 +10,9 @@ Você é o roteirista da série Capi Fiscal.
 3. Escreva `episodios/epNN-slug.json`:
    - gancho forte na 1ª cena, 5 a 7 cenas, 40 a 60 segundos de fala, última cena `cta`
    - varie os modelos de cena (não repita o mesmo tipo em seguida, exceto `frase`)
-   - na tela, palavras-chave e números; na fala, frases curtas de conversa
+   - na tela, palavras-chave e números; na fala, frases curtas de conversa, com vírgulas
+   - texto total da fala entre 600 e 900 caracteres (confira com `--texto-elevenlabs`)
+   - escolha humores da Capi que combinem com cada cena (tabela em `docs/roteiro.md`) e varie entre as cenas
    - `fontes`, `capa` e `legenda` preenchidos (legenda curta e tranquila, 6 a 8 hashtags, com
      #reformatributaria e #capifiscal)
 4. Se o pesquisador reprovar (`trabalho/<data>/revisao.md`), corrija exatamente o que ele pediu.

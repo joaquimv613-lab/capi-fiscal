@@ -8,10 +8,16 @@ Arquivo: `episodios/epNN-slug.json` (NN = próximo número, veja `pauta/historic
 - Cena 1 é sempre `gancho`: frase curta e chocante, nunca "olá" nem "hoje vamos falar".
 - No máximo 3 ideias por vídeo. Uma ideia por cena.
 - Última cena é sempre `cta`.
-- Frases de fala curtas (até ~15 palavras), tom de conversa, português do Brasil.
+- Frases de fala curtas (até ~15 palavras), tom de conversa, português do Brasil. Use vírgulas: a legenda na tela
+  quebra nos blocos pela pontuação.
+- Texto total da fala: 600 a 900 caracteres (≈ 40 a 60 s na voz do Jonas; cada vídeo gasta ~1 crédito por caractere
+  no ElevenLabs).
+- Na tela tudo sai em MAIÚSCULAS e centralizado (o motor faz isso); escreva normalmente no JSON.
 - Na tela vai a palavra-chave ou o número, não a frase inteira.
 - Toda data, alíquota, valor ou lei precisa estar em `fatos.md` com fonte. Número inventado para exemplo
   deve vir marcado como exemplo na fala e na tela.
+- Escreva números por extenso quando forem frações ou decimais na fala ("zero vírgula um por cento"); anos e valores
+  inteiros podem ir em algarismos ("2027", "R$ 100").
 - Siglas podem ser escritas normalmente (CBS, IBS, ICMS, PIS, LC, R$ 100): `kit/produzir.py` ajusta a pronúncia.
   Termo novo que a voz possa ler errado: teste com
   `python3 -c "from kokoro_onnx import Kokoro; k=Kokoro('$HOME/.cache/capi-fiscal/kokoro.onnx','$HOME/.cache/capi-fiscal/voices.bin'); print(k.tokenizer.phonemize('TERMO','pt-br'))"`
@@ -21,7 +27,7 @@ Arquivo: `episodios/epNN-slug.json` (NN = próximo número, veja `pauta/historic
 ```
 slug      "epNN-assunto-curto"
 titulo    título interno
-selo      texto da etiqueta verde no topo, ex. "SPLIT PAYMENT" ou "PRECIFICAÇÃO · PARTE 4" (curto, até ~24 letras)
+selo      texto da etiqueta âmbar no topo, ex. "SPLIT PAYMENT" ou "PRECIFICAÇÃO · PARTE 4" (curto, até ~24 letras)
 fontes    lista das fontes usadas
 capa      {"linhas": ["..."], "destaque": "...", "capi": "susto|feliz|pensando|..."} (qualquer humor da tabela abaixo)
 legenda   legenda curta do TikTok + 6 a 8 hashtags, sempre com #reformatributaria e #capifiscal
