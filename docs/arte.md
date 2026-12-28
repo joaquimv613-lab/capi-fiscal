@@ -48,8 +48,9 @@ com cairo (vetor) + OpenCV em uint8 (pós-produção por quadro), o que manteve 
   `comemora` agora dá pulinhos com brilhos. Folha com tudo: `python3 kit/expressoes.py saida.png`.
 - `kit/setup.sh` agora instala `opencv-python-headless`.
 
-**Teste** (ep03-transicao, 65,8 s, 2 núcleos): render completo **109 s antes → RENDER_DEPOIS s depois**
-(limite combinado: ~15 min). Vídeo de teste: `videos/arte-2026-12-27.mp4` (neste branch).
+**Teste** (ep03-transicao, 65,8 s, 2 núcleos): render completo **109 s antes → 145 s depois**
+(limite combinado: ~15 min). Vídeo de teste: `videos/arte-2026-12-27.mp4` (neste branch). Folha de expressões: `docs/capi_expressoes.png`.
+A boca lê o `narr.wav`, então funciona igual com a voz ElevenLabs ou com a reserva Kokoro.
 
 **Cuidados/limitações**:
 - A Capi continua sendo vetor 2D com sombreamento de massinha, não um modelo 3D de verdade (ver fila).
