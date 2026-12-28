@@ -1,0 +1,135 @@
+{
+  "slug": "ep04-iva-dual",
+  "titulo": "CBS e IBS: o que é o IVA dual e por que são dois tributos",
+  "selo": "IVA DUAL",
+  "fontes": [
+    "EC 132/2023 (CF arts. 149-B, 156-A e 195, V; ADCT arts. 126 e 129)",
+    "LC 214/2025 (art. 1º; arts. 542 e 543)",
+    "Receita Federal, Cartilha CBS (atualizada em 16/12/2026)",
+    "Receita Federal, curso CFC/RFB, módulo 1 (maio/2026)"
+  ],
+  "capa": {
+    "linhas": [
+      "CBS E IBS"
+    ],
+    "destaque": "POR QUE DOIS?",
+    "capi": "duvida"
+  },
+  "legenda": "Por que o IVA da reforma veio em dois tributos, a CBS e o IBS? A Capi explica o tal do IVA dual.\n\n#reformatributaria #ivadual #cbs #ibs #contabilidade #fiscal #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "SE É PRA SIMPLIFICAR"
+      ],
+      "grande": [
+        "Por que o IVA veio"
+      ],
+      "destaque": "em dois?",
+      "capi": "duvida",
+      "fala": [
+        "Se a reforma é pra simplificar, por que o novo IVA veio em dois tributos, e não um só?"
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "O que é IVA",
+        "cor": "tinta"
+      },
+      "linhas": [
+        "Imposto sobre"
+      ],
+      "destaque": "Valor agregado",
+      "card": {
+        "rotulo": "cada empresa paga",
+        "valor": "só sobre o que acrescenta",
+        "cor": "credito"
+      },
+      "capi": "pensando",
+      "fala": [
+        "A CBS e o IBS seguem o modelo do IVA, o imposto sobre valor agregado.",
+        "Cada empresa paga só sobre o que acrescenta, descontando o que já foi pago antes."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "titulo": "Por que dual",
+      "linhas": [
+        {
+          "rotulo": "CBS",
+          "valor": "União",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "IBS",
+          "valor": "estados + municípios",
+          "cor": "imposto"
+        }
+      ],
+      "nota": "dois donos, um IVA dual",
+      "nota_cor": "limao",
+      "capi": "apontando",
+      "fala": [
+        "E por que dual?",
+        "A CBS é da União, e quem cuida dela é a Receita Federal.",
+        "O IBS é um só, compartilhado entre estados, Distrito Federal e municípios.",
+        "Dois donos, por isso o nome, IVA dual."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "linhas": [
+        "Regras iguais",
+        "pros dois"
+      ],
+      "destaque": "Alíquota não",
+      "destaque_cor": "imposto",
+      "capi": "feliz",
+      "fala": [
+        "A boa notícia, as regras são as mesmas pros dois.",
+        "Mesmo fato gerador, mesma base de cálculo, mesmo jeito de dar crédito.",
+        "Mas a alíquota, essa não é igual."
+      ]
+    },
+    {
+      "tipo": "linha_tempo",
+      "titulo": "Quem sai de cena",
+      "itens": [
+        {
+          "ano": "2027",
+          "texto": "PIS e Cofins saem, entra a CBS",
+          "cor": "credito"
+        },
+        {
+          "ano": "2027",
+          "texto": "IPI vai a zero pra quase tudo",
+          "cor": "imposto"
+        },
+        {
+          "ano": "2033",
+          "texto": "ICMS e ISS saem, fica o IBS",
+          "cor": "credito"
+        }
+      ],
+      "capi": "piscadinha",
+      "fala": [
+        "E quem cada um substitui?",
+        "A CBS entra no lugar do PIS e da Cofins, que acabam em 2027.",
+        "E o IPI não some, em 2027 ele vai a zero pra quase tudo.",
+        "Já o IBS fica no lugar do ICMS e do ISS, que só acabam em 2033."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "a Capi explica",
+        "a reforma todo dia"
+      ],
+      "fala": [
+        "Segue a Capi pra entender a reforma, um pedaço por dia."
+      ]
+    }
+  ]
+}
