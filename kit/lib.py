@@ -763,6 +763,15 @@ def _fx_head(c, fx, gt, lt):
 
 notinha = capi  # as cenas antigas chamam notinha()
 
+# ---------------- CAPI 2.0 (3D): troca o desenho em vetor pelos sprites de kit/capi2 ----------------
+# Para voltar à Capi antiga: CAPI=1 python3 kit/produzir.py ...
+_capi_vetor = _capi
+if os.environ.get("CAPI", "2") != "1":
+    import mascote
+    _capi = mascote.desenha
+else:
+    def _capi(c, *a, estado=None, desde=9.0, **k): _capi_vetor(c, *a, **k)
+
 # ---------------- estúdio 3D: fundo, esferas, chão espelhado, vinheta ----------------
 M = 28  # margem do fundo para o movimento de câmera (parallax)
 _ST = {}
@@ -1108,7 +1117,7 @@ def _medir(i, TL, SCENES, start, end, dur, n):
     ms.flush(); al = np.ascontiguousarray(_np(ms)[..., 3])
     x, y, w, h = cv2.boundingRect(al)
     bx = CUR.get("capi_box")
-    ctop = (bx[1] - 250 * bx[2]) if bx else FY - 40
+    ctop = (bx[1] - 274 * bx[2]) if bx else FY - 40      # 274: folga para o "?" e os sinais em volta da cabeça
     on = CUR.get("legenda", True) and (CUR.get("legenda_cenas") or [True] * n)[i]
     if on:
         cap_cy = min(1400, ctop - 26 - CAP_H / 2); rb = cap_cy - CAP_H / 2 - 22

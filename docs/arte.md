@@ -100,3 +100,9 @@ A boca lê o `narr.wav`, então funciona igual com a voz ElevenLabs ou com a res
 ### Próximas ideias
 - Capi 3D de verdade em sprites (Blender por software) se o vetor chegar no limite.
 - Contagem animada nos números grandes; "cubo" 3D entre cenas como alternativa ao cartão.
+
+### 2026-12-28 — Capi 2.0 (branch `arte/capi-2.0`, aguardando aprovação do Joaquim)
+- Modelo 3D do Joaquim renderizado em sprites (`kit/capi2/gera.py`): 37 humores, 9 bocas em cada um, piscada, tchau e
+  comemoração animados e giro 360° de 24 quadros. Luz e cor calibradas pela arte oficial.
+- Boca pelo som de cada palavra (tempos do `tl.json`), com siglas soletradas e números por extenso.
+- Entrada das cenas com pulo e giro 3D de verdade. Capi antiga: `CAPI=1 python3 kit/produzir.py ...`.

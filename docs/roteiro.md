@@ -74,6 +74,17 @@ antes disso ela fica num rosto de "preparação". Veja todos em `python3 kit/exp
 | `calculadora` | segura uma calculadora com o visor piscando | contas, alíquotas |
 | `nota` | segura uma NF-e | nota fiscal, destaque de imposto |
 
+**Humores novos da Capi 2.0** (veja todos em `docs/capi_expressoes.png`):
+
+| `capi` | quando usar |
+|---|---|
+| `triste`, `vergonha`, `desconfiado`, `tonto`, `sono`, `lingua`, `apaixonado` | reação que entra no momento forte da cena |
+| `ideia`, `atencao`, `confiante` | dica, aviso, conclusão segura |
+| `lupa`, `prazo`, `imposto`, `real`, `grafico`, `notebook`, `cafe` | cena inteira com o objeto na mão (conferir, vencimento, saco de dinheiro, moeda, alta, trabalho, rotina) |
+| `certo`, `errado` | o que pode e o que não pode |
+| `colete`, `placa` | figurino especial, plaquinha em branco |
+
+
 `capi_pos` (opcional): `baixo` (padrão, em pé no chão à direita) ou `centro` (bem grande, em primeiro plano — o `gancho`
 já usa; o `cta` também). `topo` antigo agora vira `baixo`. Ela entra em cada cena pulando e dando um rodopio.
 

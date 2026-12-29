@@ -16,6 +16,10 @@ HUMOR = {"normal": "neutral", "feliz": "happy", "susto": "shock", "pensando": "t
 ANTES = {"susto": "think", "pensando": "neutral", "eita": "doubt", "duvida": "neutral", "bravo": "think",
          "estrelinhas": "happy", "rindo": "happy", "piscadinha": "happy", "comemora": "happy", "tchau": "happy"}
 OBJETO = {"apontando": "point", "calculadora": "calc", "nota": "nota"}
+# Capi 2.0: humores que valem a cena inteira (gesto ou objeto na mão); os outros entram no momento forte da cena
+CENA_TODA = {"tchau", "apontando", "calculadora", "nota", "lupa", "prazo", "imposto", "real", "grafico", "certo",
+             "errado", "notebook", "cafe", "colete", "placa", "confiante", "normal"}
+ANTES_2 = {"ideia": "pensando", "triste": "normal", "tonto": "duvida", "desconfiado": "pensando", "atencao": "normal"}
 LX, RX = 90, 990
 CW = RX - LX
 MX = W / 2          # tudo centralizado no meio da tela
@@ -71,14 +75,15 @@ def capi_final(c, spec, lt, gt, S, padrao="baixo", alto=False):
     pos = spec.get("capi_pos", padrao)
     look = (-1.0, -0.8)
     # a Capi é a protagonista: sempre em pé no chão; "centro" = grande, em primeiro plano
-    if pos == "centro": sc = 1.2; x = W / 2 + 20; look = (-0.4, -1.0)
-    else: sc = 0.74; x = 800
+    if pos == "centro": sc = 1.25; x = W / 2; look = (-0.4, -1.0)
+    else: sc = 0.84; x = 780
     y = FY - 212 * sc
     react = clamp((lt - t_at) / 0.35) if ativo else 0
     shake = clamp(1 - (lt - t_at) / 0.6) if (ativo and humor in ("susto", "eita")) else 0
     capi(c, x, y, sc, gt, mood, shake=shake, look=look, react=react if react < 1 else 0,
          arms_up=(ativo and humor == "comemora"), hop=(ativo and humor == "comemora"),
-         wave=(humor == "tchau"), prop=OBJETO.get(humor))
+         wave=(humor == "tchau"), prop=OBJETO.get(humor),
+         estado=humor if (ativo or humor in CENA_TODA) else ANTES_2.get(humor), desde=lt - t_at if ativo else 9.0)
 
 
 def pill_topo(c, spec, lt):
@@ -419,8 +424,8 @@ def capa(ep, path):
         text(c, l, W / 2, y, sz, anchor="c"); y += sz + 8
     if dest:
         highlight_word(c, 99, 0, dest, W / 2, y, sz, anchor="c", burst=False); y += sz
-    capi(c, W / 2, FY - 212 * 0.95, 0.95, 0.3, HUMOR.get(cp.get("capi", "susto"), "shock"), talk=0,
-         prop=OBJETO.get(cp.get("capi")))
+    capi(c, W / 2, FY - 212 * 1.5, 1.5, 0.3, HUMOR.get(cp.get("capi", "susto"), "shock"), talk=0,
+         prop=OBJETO.get(cp.get("capi")), estado=cp.get("capi", "susto"))
     finish(surf, c, 0.3); vignette(surf)
     surf.write_to_png(path + ".png")
     import subprocess
