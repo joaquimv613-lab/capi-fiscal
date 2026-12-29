@@ -1,0 +1,139 @@
+{
+  "slug": "ep05-split-payment",
+  "titulo": "Split payment: o IBS e a CBS separados na hora do pagamento",
+  "selo": "SPLIT PAYMENT",
+  "fontes": [
+    "LC 214/2025, arts. 4º, 27, 31, 34, 47 e 35 (texto compilado, Planalto)",
+    "EC 132/2023, CF art. 156-A, § 5º, II",
+    "Decreto 12.955/2026 (Regulamento da CBS), arts. 26, 28 e 33",
+    "Manual de Operações do Split Payment 1.0.1 (RFB/CGIBS, set/2026) e Ato Técnico Conjunto 5/2026",
+    "Ministério da Fazenda, abril/2026 (Regulamento) e maio/2025 (Split Payment e Reforma Tributária)",
+    "Comunicado RFB 30/09/2026 (testes) e Comunicado Conjunto RFB/CGIBS 24/12/2026 (split ainda não disponível)"
+  ],
+  "capa": {
+    "linhas": [
+      "Veio menos do que",
+      "o cliente pagou?"
+    ],
+    "destaque": "SPLIT PAYMENT",
+    "capi": "susto"
+  },
+  "legenda": "Quando o split payment estiver valendo, o IBS e a CBS saem separados na hora do pagamento.\nNão é imposto novo, muda só o momento.\nA Capi explica como isso mexe com o teu caixa.\n\n#reformatributaria #splitpayment #cbs #ibs #fluxodecaixa #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Venda pra outra empresa"
+      ],
+      "grande": [
+        "O Pix caiu"
+      ],
+      "destaque": "Veio menos",
+      "capi": "susto",
+      "fala": [
+        "Imagina, você vende pra outra empresa, o Pix cai, e veio menos do que o cliente pagou.",
+        "Isso tem nome, split payment."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "selo": {
+        "texto": "Exemplo",
+        "cor": "alerta"
+      },
+      "titulo": "Venda de exemplo",
+      "linhas": [
+        {
+          "rotulo": "Cliente paga",
+          "valor": "R$ 1.100"
+        },
+        {
+          "rotulo": "IBS e CBS",
+          "valor": "- R$ 100",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "Na tua conta",
+          "valor": "R$ 1.000",
+          "cor": "credito",
+          "total": true
+        }
+      ],
+      "nota": "o banco separa na hora · valores de exemplo",
+      "nota_cor": "imposto",
+      "capi": "calculadora",
+      "fala": [
+        "Split quer dizer dividir.",
+        "Num exemplo, o cliente paga mil e cem reais.",
+        "Na hora, o banco separa cem reais de IBS e CBS pro governo.",
+        "E mil reais caem na tua conta.",
+        "Não é imposto novo, é o mesmo IBS e CBS da venda."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Por que existe",
+        "cor": "tinta"
+      },
+      "linhas": [
+        "Menos sonegação",
+        "e mau pagador"
+      ],
+      "destaque": "Liga ao crédito",
+      "destaque_cor": "credito",
+      "capi": "piscadinha",
+      "fala": [
+        "Por que isso existe?",
+        "A ideia do governo é fechar brecha pra sonegação e pro mau pagador.",
+        "E ligar o imposto pago ao crédito de quem compra."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Teu caixa com split",
+      "riscado": "IBS/CBS parado até a guia",
+      "passos": [
+        "IBS e CBS saem na hora",
+        "Revisa o fluxo de caixa",
+        "Revisa o preço"
+      ],
+      "capi": "eita",
+      "fala": [
+        "Sem split, o dinheiro do imposto fica no teu caixa até a guia.",
+        "Com split, a parte do IBS e da CBS sai na hora.",
+        "O imposto é o mesmo, muda o momento.",
+        "Quem usa esse dinheiro como capital de giro, revisa o fluxo de caixa e o preço."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "card": {
+        "rotulo": "Obrigatório?",
+        "valor": "Sem data",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Começa opcional"
+      ],
+      "destaque": "Só entre empresas",
+      "capi": "duvida",
+      "fala": [
+        "Quando começa?",
+        "Vai começar aos poucos, opcional e só entre empresas.",
+        "Ainda não tem data pra ser obrigatório."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "a Capi explica",
+        "a reforma todo dia"
+      ],
+      "fala": [
+        "Segue a Capi pra entender a reforma, um pedaço por dia."
+      ]
+    }
+  ]
+}
