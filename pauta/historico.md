@@ -11,3 +11,4 @@ Ordem no ar da série nova (padrão aprovado em 27/12/2026): 1º transição (ep
 | 01 | 2026-12-28 | Precificação parte 1: o imposto vai pra fora do preço (refeito) | episodios/ep01-precificacao-por-fora.json | rascunho no Metricool p/ 29/12 12:00 (aguardando aprovação) |
 | 02 | 2026-12-28 | Precificação parte 2: a conta na prática (refeito) | episodios/ep02-precificacao-a-conta.json | rascunho no Metricool p/ 29/12 18:00 (aguardando aprovação) |
 | 04 | 2026-12-28 | CBS e IBS: o IVA dual | episodios/ep04-iva-dual.json | rascunho no Metricool p/ 30/12 18:00 (aguardando aprovação) |
+| 05 | 2026-12-29 | Split payment: o imposto separado na hora do pagamento | episodios/ep05-split-payment.json | rascunho no Metricool p/ 31/12 18:00 (aguardando aprovação) |

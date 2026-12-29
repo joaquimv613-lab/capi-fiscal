@@ -8,7 +8,7 @@ Joaquim pode reordenar, apagar ou acrescentar temas à vontade.
 - [x] Precificação parte 2: a conta na prática (postado manualmente, dez/2026) (refeito no padrão novo: episodios/ep01-precificacao-por-fora.json / ep02-precificacao-a-conta.json, 2026-12-28)
 - [x] Precificação parte 3: a transição de 2027 e 2028 (episodios/ep03-transicao.json, 2026-12-27)
 - [x] CBS e IBS: o que é o "IVA dual" e por que são dois impostos (episodios/ep04-iva-dual.json, 2026-12-28)
-- [ ] Split payment: o imposto separado na hora do pagamento
+- [x] Split payment: o imposto separado na hora do pagamento (episodios/ep05-split-payment.json, 2026-12-29)
 - [ ] Crédito amplo: o que passa a gerar crédito na empresa
 - [ ] Imposto Seletivo: o "imposto do pecado" (o que entra e o que não entra)
 - [ ] Cesta básica nacional com alíquota zero

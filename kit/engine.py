@@ -16,6 +16,9 @@ HUMOR = {"normal": "neutral", "feliz": "happy", "susto": "shock", "pensando": "t
 ANTES = {"susto": "think", "pensando": "neutral", "eita": "doubt", "duvida": "neutral", "bravo": "think",
          "estrelinhas": "happy", "rindo": "happy", "piscadinha": "happy", "comemora": "happy", "tchau": "happy"}
 OBJETO = {"apontando": "point", "calculadora": "calc", "nota": "nota"}
+# topo dos efeitos acima da cabeça (em unidades de escala da Capi, a partir do centro do corpo):
+# "?" da dúvida e bolhas do pensando; os outros rostos ficam dentro dos 250 que o render já reserva
+FX_TOPO = {"doubt": 330, "think": 280}
 LX, RX = 90, 990
 CW = RX - LX
 MX = W / 2          # tudo centralizado no meio da tela
@@ -79,6 +82,11 @@ def capi_final(c, spec, lt, gt, S, padrao="baixo", alto=False):
     capi(c, x, y, sc, gt, mood, shake=shake, look=look, react=react if react < 1 else 0,
          arms_up=(ativo and humor == "comemora"), hop=(ativo and humor == "comemora"),
          wave=(humor == "tchau"), prop=OBJETO.get(humor))
+    # o render põe a legenda logo acima da cabeça (topo = cy - 250*sc), mas o "?" da dúvida e as bolhas
+    # do pensando passam disso e encostavam na legenda: sobe a "caixa" da Capi o que esses efeitos ocupam
+    # (vale o rosto de antes e o de depois do momento forte, porque a legenda fica no mesmo lugar a cena toda)
+    topo = max(FX_TOPO.get(m, 250) for m in (mood_fim, ANTES.get(humor, "neutral")))
+    if topo > 250: CUR["capi_box"] = (x, y - (topo - 250) * sc, sc)
 
 
 def pill_topo(c, spec, lt):
