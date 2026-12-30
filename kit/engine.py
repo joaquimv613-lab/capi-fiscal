@@ -3,7 +3,8 @@
 Cada cena do episódio (JSON) tem um "tipo" e os campos do modelo. Os elementos
 aparecem ao longo da fala da cena; "em" (0 a 1) num elemento fixa o momento.
 """
-import math
+import math, os
+import numpy as np
 from lib import *
 
 COR = {"tinta": TINTA, "cinza": CINZA, "limao": DESTAQUE, "destaque": DESTAQUE, "imposto": IMPOSTO,
@@ -19,6 +20,31 @@ OBJETO = {"apontando": "point", "calculadora": "calc", "nota": "nota"}
 # topo dos efeitos acima da cabeça (em unidades de escala da Capi, a partir do centro do corpo):
 # "?" da dúvida e bolhas do pensando; os outros rostos ficam dentro dos 250 que o render já reserva
 FX_TOPO = {"doubt": 330, "think": 280}
+# Capi 2.0: o topo vem do próprio sprite (cabeça + "?", bolhas, sinais do susto, lâmpada...), medido uma vez
+CAPI2 = os.environ.get("CAPI", "2") != "1"
+_TOPO2 = {}
+
+
+def topo_sprite(est):
+    """topo do sprite do humor `est` da Capi 2.0, nas mesmas unidades do FX_TOPO (acima do centro do corpo)."""
+    import mascote
+    if est not in mascote.ESTADOS: est = "normal"
+    if est not in _TOPO2:
+        from PIL import Image
+        nomes = [f"{est}_{k}" for k in range(mascote.LOOP[est])] if est in mascote.LOOP else [est]
+        t = 0
+        for n in nomes:
+            al = np.asarray(Image.open(f"{mascote.PASTA}/sprites/{n}.webp").convert("RGBA"))[..., 3]
+            ys = np.where((al > 20).any(axis=1))[0]
+            if len(ys): t = max(t, (mascote.PE - ys[0]) * 462 / mascote.ALTURA - 212)
+        _TOPO2[est] = t
+    return _TOPO2[est]
+
+
+def estado_capi2(estado, mood, prop=None, wave=False, arms_up=False):
+    """o mesmo humor que kit/mascote.py desenha para esses argumentos."""
+    import mascote
+    return estado or mascote.DE_PROP.get(prop) or ("tchau" if wave else "comemora" if arms_up else mascote.DE_MOOD.get(mood, "normal"))
 # Capi 2.0: humores que valem a cena inteira (gesto ou objeto na mão); os outros entram no momento forte da cena
 CENA_TODA = {"tchau", "apontando", "calculadora", "nota", "lupa", "prazo", "imposto", "real", "grafico", "certo",
              "errado", "notebook", "cafe", "colete", "placa", "confiante", "normal"}
@@ -89,8 +115,17 @@ def capi_final(c, spec, lt, gt, S, padrao="baixo", alto=False):
          estado=humor if (ativo or humor in CENA_TODA) else ANTES_2.get(humor), desde=lt - t_at if ativo else 9.0)
     # o render põe a legenda logo acima da cabeça (topo = cy - 250*sc), mas o "?" da dúvida e as bolhas
     # do pensando passam disso e encostavam na legenda: sobe a "caixa" da Capi o que esses efeitos ocupam
-    # (vale o rosto de antes e o de depois do momento forte, porque a legenda fica no mesmo lugar a cena toda)
-    topo = max(FX_TOPO.get(m, 250) for m in (mood_fim, ANTES.get(humor, "neutral")))
+    # (vale o rosto de antes e o de depois do momento forte, porque a legenda fica no mesmo lugar a cena toda).
+    # Na Capi 2.0 os efeitos estão no sprite e têm outra altura (o susto e a lâmpada da ideia passam dos 250 e
+    # o "?" fica mais baixo que no vetor), então o topo é medido no sprite; FX_TOPO vale só para a Capi antiga.
+    if CAPI2:   # Capi 2.0: mede o sprite de antes e o de depois do momento forte
+        antes = estado_capi2(humor if humor in CENA_TODA else ANTES_2.get(humor), ANTES.get(humor, "neutral"),
+                             OBJETO.get(humor), humor == "tchau")
+        depois = estado_capi2(humor, mood_fim, OBJETO.get(humor), humor == "tchau", humor == "comemora")
+        # o render reserva 24 acima do topo (folga do vetor); no sprite 14 bastam para a respiração e o "pop"
+        topo = max(topo_sprite(antes), topo_sprite(depois)) - 10
+    else:
+        topo = max(FX_TOPO.get(m, 250) for m in (mood_fim, ANTES.get(humor, "neutral")))
     if topo > 250: CUR["capi_box"] = (x, y - (topo - 250) * sc, sc)
 
 
