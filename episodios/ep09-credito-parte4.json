@@ -1,0 +1,129 @@
+{
+  "slug": "ep09-credito-parte4",
+  "titulo": "Crédito parte 4: o que precisa pro crédito valer, e quando ele pesa",
+  "selo": "CRÉDITO · PARTE 4",
+  "fontes": [
+    "LC 214/2025, arts. 27, 47, caput, § 1º, II, e § 2º, I, 48 e 343 a 348 (texto compilado com a LC 227/2026, Planalto)",
+    "EC 132/2023, CF art. 156-A, § 5º, II, e ADCT arts. 125 a 127 (2026 de teste, CBS em 2027)",
+    "LC 123/2006, art. 23, § 2º, e Resolução CGSN 196/2026 (valor do crédito informado na nota do Simples)",
+    "Comunicado Conjunto RFB/CGIBS, 23-24/12/2026 (recolhimento pelo adquirente)"
+  ],
+  "capa": {
+    "linhas": [
+      "Parte 4:",
+      "Tem nota,"
+    ],
+    "destaque": "O crédito vale?",
+    "capi": "lupa"
+  },
+  "legenda": "Parte 4 de 4, o fim da série sobre crédito de IBS e CBS.\nVale pra quem toma crédito: regime regular e Simples híbrido.\nPro crédito valer, precisa de nota fiscal eletrônica correta, com IBS e CBS destacados.\nE a regra liga o crédito ao imposto pago na compra, um ponto que ainda está em aberto na transição.\n2026 é ano de teste, e o crédito pesa de verdade quando a CBS começa a ser cobrada, em 2027.\n\n#reformatributaria #creditotributario #ibs #cbs #notafiscal #splitpayment #contabilidade #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Comprou, tem nota"
+      ],
+      "grande": [
+        "O crédito"
+      ],
+      "destaque": "já é teu?",
+      "capi": "desconfiado",
+      "fala": [
+        "Comprou, tem nota, então o crédito já é teu?",
+        "Calma, tem condição."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Pra quem toma crédito",
+        "cor": "credito"
+      },
+      "linhas": [
+        "Nota eletrônica",
+        "correta"
+      ],
+      "destaque": "IBS e CBS destacados",
+      "destaque_cor": "credito",
+      "card": {
+        "rotulo": "Condição",
+        "valor": "1",
+        "cor": "limao"
+      },
+      "capi": "atencao",
+      "fala": [
+        "Isso vale pra quem toma crédito, regime regular e Simples híbrido.",
+        "Primeira condição, nota fiscal eletrônica correta, com o IBS e a CBS destacados.",
+        "Se o fornecedor é do Simples no DAS, vale o valor informado na nota."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "selo": {
+        "texto": "Ponto 2",
+        "cor": "tinta"
+      },
+      "titulo": "Ligado ao imposto pago",
+      "passos": [
+        "Pelo fornecedor",
+        "Pelo split",
+        "Pelo próprio comprador"
+      ],
+      "capi": "imposto",
+      "fala": [
+        "Segundo ponto, a regra liga o teu crédito ao imposto pago na compra, pelo fornecedor, pelo split, ou pelo próprio comprador.",
+        "É pra isso que existem o split e o recolhimento pelo próprio comprador.",
+        "Na transição, esse ponto ainda está em aberto."
+      ]
+    },
+    {
+      "tipo": "linha_tempo",
+      "titulo": "Quando pesa",
+      "itens": [
+        {
+          "ano": "2026",
+          "texto": "ano de teste"
+        },
+        {
+          "ano": "2027",
+          "texto": "CBS cobrada, crédito vale",
+          "cor": "credito"
+        }
+      ],
+      "capi": "real",
+      "fala": [
+        "E quando isso pesa no bolso?",
+        "2026 é ano de teste.",
+        "O crédito passa a valer dinheiro quando a CBS começa a ser cobrada, em 2027."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "A série toda",
+      "passos": [
+        "Quem toma",
+        "De quem comprar",
+        "O que entra",
+        "O que precisa"
+      ],
+      "capi": "confiante",
+      "fala": [
+        "Resumindo a série, quem toma, de quem comprar, o que entra, e o que precisa."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "sobrou crédito?",
+        "DAS ou híbrido?"
+      ],
+      "capi": "comemora",
+      "fala": [
+        "Sobrou crédito? Isso é outro vídeo.",
+        "Ficar no DAS ou ir pro híbrido? Também é outro vídeo.",
+        "Segue a Capi pra entender a reforma."
+      ]
+    }
+  ]
+}

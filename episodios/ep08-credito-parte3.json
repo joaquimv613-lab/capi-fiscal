@@ -1,0 +1,150 @@
+{
+  "slug": "ep08-credito-parte3",
+  "titulo": "Crédito parte 3: o que gera crédito e o que não gera",
+  "selo": "CRÉDITO · PARTE 3",
+  "fontes": [
+    "EC 132/2023, CF art. 156-A, § 1º, VIII, e ADCT arts. 128 e 129 (ICMS e ISS até 2033)",
+    "LC 214/2025, arts. 47, caput e § 2º, I, 49, 57 (inclusive §§ 1º e 3º) e 108 (texto compilado com a LC 227/2026, Planalto)",
+    "Lei 10.637/2002, art. 3º (crédito restrito de hoje, só para comparação)",
+    "Ministério da Fazenda, Perguntas e respostas da Reforma Tributária (exemplos da regra geral)"
+  ],
+  "capa": {
+    "linhas": [
+      "Parte 3:",
+      "A empresa paga"
+    ],
+    "destaque": "Vira crédito?",
+    "capi": "errado"
+  },
+  "legenda": "Parte 3 de 4 da série sobre crédito de IBS e CBS.\nVale pra quem toma crédito: regime regular e Simples híbrido.\nQuase tudo que a empresa compra gera crédito, menos o uso pessoal e a compra sem imposto na nota.\nJoia, obra de arte, bebida alcoólica e cigarro só dão crédito se a empresa revende ou usa pra fabricar o que vende.\nArma e itens recreativos, esportivos e estéticos também são uso pessoal, com exceções próprias, como empresa de segurança e uso pelos clientes no estabelecimento.\nÉ crédito de IBS e CBS, e o ICMS e o ISS seguem as regras deles.\n\n#reformatributaria #creditotributario #ibs #cbs #usoeconsumo #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Carro do sócio"
+      ],
+      "grande": [
+        "A empresa paga"
+      ],
+      "destaque": "Sem crédito",
+      "capi": "eita",
+      "fala": [
+        "Carro do sócio, a empresa paga, e não vira crédito."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Pra quem toma crédito",
+        "cor": "credito"
+      },
+      "linhas": [
+        "Quase tudo"
+      ],
+      "destaque": "Gera crédito",
+      "destaque_cor": "credito",
+      "card": {
+        "rotulo": "Só",
+        "valor": "IBS e CBS",
+        "cor": "limao"
+      },
+      "capi": "estrelinhas",
+      "fala": [
+        "Vale pra quem toma crédito, regime regular e Simples híbrido.",
+        "Na reforma, quase tudo que a empresa compra gera crédito.",
+        "É crédito de IBS e CBS, o ICMS e o ISS seguem as regras deles."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Gera crédito",
+      "passos": [
+        "Luz e internet",
+        "Material de escritório",
+        "Serviços da atividade",
+        "Máquinas, de uma vez"
+      ],
+      "capi": "certo",
+      "fala": [
+        "Luz, internet, material de escritório, serviços da atividade.",
+        "Até máquina e equipamento, de uma vez.",
+        "Com imposto na nota."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Uso pessoal",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Joia, arte,",
+        "álcool, cigarro"
+      ],
+      "destaque": "Sem crédito",
+      "destaque_cor": "alerta",
+      "card": {
+        "rotulo": "Revende ou fabrica",
+        "valor": "Dá crédito",
+        "cor": "credito"
+      },
+      "capi": "errado",
+      "fala": [
+        "Exceção, uso pessoal, como joia, obra de arte, bebida alcoólica e cigarro.",
+        "Mas se a empresa revende, ou usa pra fabricar o que vende, dá crédito."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Do sócio, de graça",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Carro, casa,",
+        "seguro, combustível"
+      ],
+      "destaque": "Sem crédito",
+      "destaque_cor": "alerta",
+      "card": {
+        "rotulo": "Uniforme e EPI",
+        "valor": "Dá crédito",
+        "cor": "credito"
+      },
+      "capi": "piscadinha",
+      "fala": [
+        "Carro, casa, seguro e combustível dados ao sócio, empregado ou parente, de graça ou abaixo do mercado, não dão.",
+        "Mas uniforme e EPI do funcionário dão crédito."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Compra sem imposto",
+      "passos": [
+        "Isenta ou imune",
+        "Alíquota zero",
+        "Diferimento, suspensão",
+        "Reduzida: crédito menor"
+      ],
+      "capi": "pensando",
+      "fala": [
+        "Compra isenta, imune, alíquota zero, diferimento ou suspensão, sem imposto na nota, não dá crédito.",
+        "Com alíquota reduzida, crédito menor."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Parte 4",
+      "linhas": [
+        "tem nota e mesmo assim",
+        "pode ficar sem crédito"
+      ],
+      "proximo": "Parte 4: o crédito vale?",
+      "capi": "tchau",
+      "fala": [
+        "Com nota, ainda pode ficar sem crédito.",
+        "Veja na parte 4."
+      ]
+    }
+  ]
+}

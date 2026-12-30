@@ -1,0 +1,160 @@
+{
+  "slug": "ep06-credito-parte1",
+  "titulo": "Crédito parte 1: quem toma crédito de IBS e CBS",
+  "selo": "CRÉDITO · PARTE 1",
+  "fontes": [
+    "EC 132/2023, CF art. 156-A, § 1º, VIII, e art. 195, § 16 (não cumulatividade do IBS e da CBS)",
+    "LC 214/2025, arts. 41, §§ 1º a 4º, e 47, caput, § 1º, I, e § 9º, I (texto compilado com a LC 227/2026, Planalto)",
+    "LC 123/2006, art. 13, §§ 9º e 10, e art. 18-A, § 3º (redação do art. 517 da LC 214/2025)",
+    "Lei 10.637/2002, art. 8º, II, e Lei 10.833/2003, art. 10, II (PIS e Cofins do lucro presumido hoje)",
+    "Resolução CGSN 186/2026, arts. 2º e 4º, e Resolução CGSN 190/2026 (Receita Federal, notícia de 11/08/2026)",
+    "Receita Federal, Manual da Opção pelo Regime Regular do IBS e da CBS no Simples Nacional (versão de 07/10/2026)",
+    "Agência Gov e Serpro, 01/09/2026 (Simples híbrido); Portal do Simples Nacional, 17/04/2026"
+  ],
+  "capa": {
+    "linhas": [
+      "Parte 1:",
+      "Tua empresa"
+    ],
+    "destaque": "Toma crédito?",
+    "capi": "pensando"
+  },
+  "legenda": "Parte 1 de 4 da série sobre crédito de IBS e CBS.\nCrédito de IBS e CBS vale pra quem é do regime regular, como lucro real e presumido, e pro Simples híbrido.\nSimples no DAS e MEI não tomam.\nCrédito de IBS só abate IBS, e de CBS só abate CBS.\nConfira o prazo no Portal do Simples Nacional.\n\n#reformatributaria #creditotributario #ibs #cbs #simplesnacional #lucropresumido #contabilidade #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Crédito amplo"
+      ],
+      "grande": [
+        "Não é pra"
+      ],
+      "destaque": "todo mundo",
+      "capi": "susto",
+      "fala": [
+        "Todo mundo fala de crédito amplo, mas não é pra todo mundo."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "linhas": [
+        "IBS e CBS da compra"
+      ],
+      "destaque": "Desconta na venda",
+      "destaque_cor": "credito",
+      "card": {
+        "rotulo": "Dinheiro de volta?",
+        "valor": "Não",
+        "cor": "alerta"
+      },
+      "capi": "ideia",
+      "fala": [
+        "Crédito é descontar o IBS e a CBS da compra do imposto da venda.",
+        "Não é dinheiro de volta."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "selo": {
+        "texto": "Toma crédito",
+        "cor": "credito"
+      },
+      "titulo": "Quem toma",
+      "passos": [
+        "Regime regular",
+        "Lucro real ou presumido",
+        "Simples híbrido"
+      ],
+      "capi": "feliz",
+      "fala": [
+        "Crédito de IBS e CBS só toma quem é do regime regular ou do Simples híbrido.",
+        "Regime regular é quem não é Simples nem MEI, como lucro real ou presumido.",
+        "O presumido, que hoje não tem crédito de PIS e Cofins, passa a ter na CBS."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Simples híbrido",
+        "cor": "tinta"
+      },
+      "linhas": [
+        "Continua no Simples"
+      ],
+      "destaque": "IBS e CBS por fora",
+      "destaque_cor": "credito",
+      "card": {
+        "rotulo": "O resto",
+        "valor": "No DAS",
+        "cor": "limao"
+      },
+      "capi": "apontando",
+      "fala": [
+        "O híbrido segue no Simples, só o IBS e a CBS são pagos fora do DAS."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "selo": {
+        "texto": "Não toma",
+        "cor": "imposto"
+      },
+      "titulo": "Sem crédito",
+      "passos": [
+        "Simples no DAS",
+        "MEI, sem opção do híbrido",
+        "IBS e CBS viram custo"
+      ],
+      "capi": "eita",
+      "fala": [
+        "Simples no DAS e MEI não tomam.",
+        "Pra eles, o imposto da compra vira custo.",
+        "E o MEI não tem a opção do híbrido."
+      ]
+    },
+    {
+      "tipo": "linha_tempo",
+      "titulo": "Quando o híbrido vale",
+      "itens": [
+        {
+          "ano": "2026",
+          "texto": "quem optou"
+        },
+        {
+          "ano": "2027",
+          "texto": "já começa no híbrido",
+          "cor": "credito"
+        },
+        {
+          "ano": "Março",
+          "texto": "próxima janela, 2027"
+        },
+        {
+          "ano": "2º sem.",
+          "texto": "de 2027, pra quem optar",
+          "cor": "credito"
+        }
+      ],
+      "capi": "prazo",
+      "fala": [
+        "Quem optou em 2026 começa no híbrido em 2027.",
+        "Quem já está no Simples e não optou, a próxima janela é em março, pra valer no segundo semestre de 2027.",
+        "Se vale a pena, é outro vídeo."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Parte 2",
+      "linhas": [
+        "de quem você compra",
+        "muda o crédito"
+      ],
+      "proximo": "Parte 2: de quem você compra",
+      "capi": "tchau",
+      "fala": [
+        "Tua empresa toma crédito? Então, de quem você compra muda o tamanho do crédito.",
+        "Isso é a parte 2."
+      ]
+    }
+  ]
+}

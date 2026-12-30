@@ -43,7 +43,7 @@ def narrar(ep, out):
     json.dump(tl, open(f"{out}/tl.json", "w"), ensure_ascii=False, indent=1)
     return tl
 
-PRONUNCIA_EL = [(r"\bIBS\b", "I-B-S"), (r"\bICMS\b", "I-C-M-S"), (r"\bCBS\b", "C-B-S")]
+PRONUNCIA_EL = [(r"\bIBS\b", "I-B-S"), (r"\bICMS\b", "I-C-M-S"), (r"\bCBS\b", "C-B-S"), (r"\bISS\b", "I-S-S")]
 
 def texto_elevenlabs(ep):
     """Texto único da narração para o ElevenLabs (frases na ordem, separadas por espaço)."""

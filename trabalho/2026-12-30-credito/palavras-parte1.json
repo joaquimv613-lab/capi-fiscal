@@ -1,0 +1,1040 @@
+[
+  {
+    "text": "Todo",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "text": "mundo",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+  },
+  {
+    "text": "fala",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.88
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 0.96,
+    "end": 1
+  },
+  {
+    "text": "crédito",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.36
+  },
+  {
+    "text": "amplo,",
+    "type": "word",
+    "start": 1.52,
+    "end": 2.08
+  },
+  {
+    "text": "mas",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.32
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+  },
+  {
+    "text": "pra",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+  },
+  {
+    "text": "todo",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.2
+  },
+  {
+    "text": "mundo.",
+    "type": "word",
+    "start": 3.28,
+    "end": 4
+  },
+  {
+    "text": "Crédito",
+    "type": "word",
+    "start": 4.12,
+    "end": 4.56
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 4.64,
+    "end": 4.72
+  },
+  {
+    "text": "descontar",
+    "type": "word",
+    "start": 4.8,
+    "end": 5.2
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 5.24,
+    "end": 5.28
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.92
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 6,
+    "end": 6.04
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 6.08,
+    "end": 6.16
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.72
+  },
+  {
+    "text": "da",
+    "type": "word",
+    "start": 6.76,
+    "end": 6.8
+  },
+  {
+    "text": "compra",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.28
+  },
+  {
+    "text": "do",
+    "type": "word",
+    "start": 7.36,
+    "end": 7.4
+  },
+  {
+    "text": "imposto",
+    "type": "word",
+    "start": 7.44,
+    "end": 7.84
+  },
+  {
+    "text": "da",
+    "type": "word",
+    "start": 7.88,
+    "end": 7.92
+  },
+  {
+    "text": "venda.",
+    "type": "word",
+    "start": 8.08,
+    "end": 8.72
+  },
+  {
+    "text": "Não",
+    "type": "word",
+    "start": 8.84,
+    "end": 8.96
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 9.04,
+    "end": 9.12
+  },
+  {
+    "text": "dinheiro",
+    "type": "word",
+    "start": 9.2,
+    "end": 9.44
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 9.48,
+    "end": 9.52
+  },
+  {
+    "text": "volta.",
+    "type": "word",
+    "start": 9.6,
+    "end": 10.4
+  },
+  {
+    "text": "Crédito",
+    "type": "word",
+    "start": 10.48,
+    "end": 10.88
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 10.92,
+    "end": 10.96
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 11,
+    "end": 11.52
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 11.573,
+    "end": 11.627
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 11.68,
+    "end": 12.24
+  },
+  {
+    "text": "só",
+    "type": "word",
+    "start": 12.4,
+    "end": 12.48
+  },
+  {
+    "text": "toma",
+    "type": "word",
+    "start": 12.64,
+    "end": 12.96
+  },
+  {
+    "text": "quem",
+    "type": "word",
+    "start": 13,
+    "end": 13.12
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 13.16,
+    "end": 13.2
+  },
+  {
+    "text": "do",
+    "type": "word",
+    "start": 13.28,
+    "end": 13.32
+  },
+  {
+    "text": "regime",
+    "type": "word",
+    "start": 13.36,
+    "end": 13.68
+  },
+  {
+    "text": "regular",
+    "type": "word",
+    "start": 13.76,
+    "end": 14.24
+  },
+  {
+    "text": "ou",
+    "type": "word",
+    "start": 14.4,
+    "end": 14.56
+  },
+  {
+    "text": "do",
+    "type": "word",
+    "start": 14.64,
+    "end": 14.72
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 14.8,
+    "end": 15.12
+  },
+  {
+    "text": "híbrido.",
+    "type": "word",
+    "start": 15.16,
+    "end": 15.92
+  },
+  {
+    "text": "Regime",
+    "type": "word",
+    "start": 16,
+    "end": 16.24
+  },
+  {
+    "text": "regular",
+    "type": "word",
+    "start": 16.52,
+    "end": 16.8
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 16.84,
+    "end": 16.88
+  },
+  {
+    "text": "quem",
+    "type": "word",
+    "start": 16.92,
+    "end": 17.12
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 17.2,
+    "end": 17.28
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 17.36,
+    "end": 17.52
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 17.56,
+    "end": 18
+  },
+  {
+    "text": "nem",
+    "type": "word",
+    "start": 18.16,
+    "end": 18.24
+  },
+  {
+    "text": "MEI,",
+    "type": "word",
+    "start": 18.32,
+    "end": 18.8
+  },
+  {
+    "text": "como",
+    "type": "word",
+    "start": 18.88,
+    "end": 18.96
+  },
+  {
+    "text": "lucro",
+    "type": "word",
+    "start": 19.04,
+    "end": 19.28
+  },
+  {
+    "text": "real",
+    "type": "word",
+    "start": 19.48,
+    "end": 19.68
+  },
+  {
+    "text": "ou",
+    "type": "word",
+    "start": 19.76,
+    "end": 19.84
+  },
+  {
+    "text": "presumido.",
+    "type": "word",
+    "start": 19.92,
+    "end": 20.8
+  },
+  {
+    "text": "O",
+    "type": "word",
+    "start": 20.84,
+    "end": 20.88
+  },
+  {
+    "text": "presumido,",
+    "type": "word",
+    "start": 20.96,
+    "end": 21.68
+  },
+  {
+    "text": "que",
+    "type": "word",
+    "start": 21.72,
+    "end": 21.76
+  },
+  {
+    "text": "hoje",
+    "type": "word",
+    "start": 21.84,
+    "end": 22.08
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 22.12,
+    "end": 22.24
+  },
+  {
+    "text": "tem",
+    "type": "word",
+    "start": 22.32,
+    "end": 22.56
+  },
+  {
+    "text": "crédito",
+    "type": "word",
+    "start": 22.64,
+    "end": 22.96
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 23.04,
+    "end": 23.12
+  },
+  {
+    "text": "PIS",
+    "type": "word",
+    "start": 23.173,
+    "end": 23.28
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 23.307,
+    "end": 23.333
+  },
+  {
+    "text": "Cofins,",
+    "type": "word",
+    "start": 23.36,
+    "end": 24
+  },
+  {
+    "text": "passa",
+    "type": "word",
+    "start": 24.12,
+    "end": 24.32
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 24.373,
+    "end": 24.427
+  },
+  {
+    "text": "ter",
+    "type": "word",
+    "start": 24.48,
+    "end": 24.64
+  },
+  {
+    "text": "na",
+    "type": "word",
+    "start": 24.72,
+    "end": 24.8
+  },
+  {
+    "text": "C-B-S.",
+    "type": "word",
+    "start": 24.84,
+    "end": 25.76
+  },
+  {
+    "text": "O",
+    "type": "word",
+    "start": 25.8,
+    "end": 25.84
+  },
+  {
+    "text": "híbrido",
+    "type": "word",
+    "start": 25.92,
+    "end": 26.4
+  },
+  {
+    "text": "segue",
+    "type": "word",
+    "start": 26.52,
+    "end": 26.64
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 26.72,
+    "end": 26.8
+  },
+  {
+    "text": "Simples,",
+    "type": "word",
+    "start": 26.88,
+    "end": 27.52
+  },
+  {
+    "text": "só",
+    "type": "word",
+    "start": 27.6,
+    "end": 27.76
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 27.8,
+    "end": 27.84
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 27.88,
+    "end": 28.32
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 28.4,
+    "end": 28.427
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 28.453,
+    "end": 28.48
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 28.56,
+    "end": 29.04
+  },
+  {
+    "text": "são",
+    "type": "word",
+    "start": 29.12,
+    "end": 29.28
+  },
+  {
+    "text": "pagos",
+    "type": "word",
+    "start": 29.36,
+    "end": 29.68
+  },
+  {
+    "text": "fora",
+    "type": "word",
+    "start": 29.76,
+    "end": 30.04
+  },
+  {
+    "text": "do",
+    "type": "word",
+    "start": 30.08,
+    "end": 30.16
+  },
+  {
+    "text": "DAS.",
+    "type": "word",
+    "start": 30.2,
+    "end": 30.96
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 31.04,
+    "end": 31.44
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 31.48,
+    "end": 31.52
+  },
+  {
+    "text": "DAS",
+    "type": "word",
+    "start": 31.6,
+    "end": 31.92
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 32,
+    "end": 32.08
+  },
+  {
+    "text": "MEI",
+    "type": "word",
+    "start": 32.16,
+    "end": 32.4
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 32.453,
+    "end": 32.56
+  },
+  {
+    "text": "tomam.",
+    "type": "word",
+    "start": 32.64,
+    "end": 33.2
+  },
+  {
+    "text": "Pra",
+    "type": "word",
+    "start": 33.24,
+    "end": 33.44
+  },
+  {
+    "text": "eles,",
+    "type": "word",
+    "start": 33.48,
+    "end": 33.8
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 33.84,
+    "end": 33.88
+  },
+  {
+    "text": "imposto",
+    "type": "word",
+    "start": 33.92,
+    "end": 34.36
+  },
+  {
+    "text": "da",
+    "type": "word",
+    "start": 34.4,
+    "end": 34.48
+  },
+  {
+    "text": "compra",
+    "type": "word",
+    "start": 34.56,
+    "end": 34.88
+  },
+  {
+    "text": "vira",
+    "type": "word",
+    "start": 34.92,
+    "end": 35.04
+  },
+  {
+    "text": "custo.",
+    "type": "word",
+    "start": 35.2,
+    "end": 35.92
+  },
+  {
+    "text": "E",
+    "type": "word",
+    "start": 35.947,
+    "end": 35.973
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 36,
+    "end": 36.04
+  },
+  {
+    "text": "MEI",
+    "type": "word",
+    "start": 36.08,
+    "end": 36.4
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 36.453,
+    "end": 36.56
+  },
+  {
+    "text": "tem",
+    "type": "word",
+    "start": 36.64,
+    "end": 36.8
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 36.827,
+    "end": 36.853
+  },
+  {
+    "text": "opção",
+    "type": "word",
+    "start": 36.88,
+    "end": 37.12
+  },
+  {
+    "text": "do",
+    "type": "word",
+    "start": 37.2,
+    "end": 37.28
+  },
+  {
+    "text": "híbrido.",
+    "type": "word",
+    "start": 37.32,
+    "end": 38.08
+  },
+  {
+    "text": "Quem",
+    "type": "word",
+    "start": 38.133,
+    "end": 38.24
+  },
+  {
+    "text": "optou",
+    "type": "word",
+    "start": 38.36,
+    "end": 38.56
+  },
+  {
+    "text": "em",
+    "type": "word",
+    "start": 38.6,
+    "end": 38.64
+  },
+  {
+    "text": "2026",
+    "type": "word",
+    "start": 38.72,
+    "end": 38.8
+  },
+  {
+    "text": "começa",
+    "type": "word",
+    "start": 38.88,
+    "end": 40.16
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 40.24,
+    "end": 40.32
+  },
+  {
+    "text": "híbrido",
+    "type": "word",
+    "start": 40.36,
+    "end": 40.64
+  },
+  {
+    "text": "em",
+    "type": "word",
+    "start": 40.68,
+    "end": 40.72
+  },
+  {
+    "text": "2027.",
+    "type": "word",
+    "start": 40.8,
+    "end": 42.08
+  },
+  {
+    "text": "Quem",
+    "type": "word",
+    "start": 42.16,
+    "end": 42.24
+  },
+  {
+    "text": "já",
+    "type": "word",
+    "start": 42.4,
+    "end": 42.48
+  },
+  {
+    "text": "está",
+    "type": "word",
+    "start": 42.56,
+    "end": 42.76
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 42.8,
+    "end": 42.88
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 42.96,
+    "end": 43.36
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 43.413,
+    "end": 43.467
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 43.52,
+    "end": 43.6
+  },
+  {
+    "text": "optou,",
+    "type": "word",
+    "start": 43.68,
+    "end": 44.32
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 44.36,
+    "end": 44.4
+  },
+  {
+    "text": "próxima",
+    "type": "word",
+    "start": 44.48,
+    "end": 44.8
+  },
+  {
+    "text": "janela",
+    "type": "word",
+    "start": 44.88,
+    "end": 45.28
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 45.36,
+    "end": 45.4
+  },
+  {
+    "text": "em",
+    "type": "word",
+    "start": 45.44,
+    "end": 45.52
+  },
+  {
+    "text": "março,",
+    "type": "word",
+    "start": 45.6,
+    "end": 46.08
+  },
+  {
+    "text": "pra",
+    "type": "word",
+    "start": 46.16,
+    "end": 46.24
+  },
+  {
+    "text": "valer",
+    "type": "word",
+    "start": 46.32,
+    "end": 46.48
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 46.56,
+    "end": 46.64
+  },
+  {
+    "text": "segundo",
+    "type": "word",
+    "start": 46.76,
+    "end": 47.04
+  },
+  {
+    "text": "semestre",
+    "type": "word",
+    "start": 47.12,
+    "end": 47.6
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 47.68,
+    "end": 47.76
+  },
+  {
+    "text": "2027.",
+    "type": "word",
+    "start": 47.8,
+    "end": 49.12
+  },
+  {
+    "text": "Se",
+    "type": "word",
+    "start": 49.2,
+    "end": 49.28
+  },
+  {
+    "text": "vale",
+    "type": "word",
+    "start": 49.36,
+    "end": 49.44
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 49.52,
+    "end": 49.56
+  },
+  {
+    "text": "pena,",
+    "type": "word",
+    "start": 49.6,
+    "end": 50.08
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 50.12,
+    "end": 50.16
+  },
+  {
+    "text": "outro",
+    "type": "word",
+    "start": 50.24,
+    "end": 50.4
+  },
+  {
+    "text": "vídeo.",
+    "type": "word",
+    "start": 50.48,
+    "end": 50.8
+  },
+  {
+    "text": "Tua",
+    "type": "word",
+    "start": 51.2,
+    "end": 51.28
+  },
+  {
+    "text": "empresa",
+    "type": "word",
+    "start": 51.48,
+    "end": 51.68
+  },
+  {
+    "text": "toma",
+    "type": "word",
+    "start": 51.76,
+    "end": 52
+  },
+  {
+    "text": "crédito?",
+    "type": "word",
+    "start": 52.08,
+    "end": 52.56
+  },
+  {
+    "text": "Então,",
+    "type": "word",
+    "start": 52.88,
+    "end": 53.44
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 53.52,
+    "end": 53.6
+  },
+  {
+    "text": "quem",
+    "type": "word",
+    "start": 53.68,
+    "end": 53.84
+  },
+  {
+    "text": "você",
+    "type": "word",
+    "start": 53.88,
+    "end": 54.08
+  },
+  {
+    "text": "compra",
+    "type": "word",
+    "start": 54.16,
+    "end": 54.48
+  },
+  {
+    "text": "muda",
+    "type": "word",
+    "start": 54.72,
+    "end": 54.96
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 55,
+    "end": 55.04
+  },
+  {
+    "text": "tamanho",
+    "type": "word",
+    "start": 55.12,
+    "end": 55.44
+  },
+  {
+    "text": "do",
+    "type": "word",
+    "start": 55.48,
+    "end": 55.52
+  },
+  {
+    "text": "crédito.",
+    "type": "word",
+    "start": 55.6,
+    "end": 56.32
+  },
+  {
+    "text": "Isso",
+    "type": "word",
+    "start": 56.4,
+    "end": 56.72
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 56.76,
+    "end": 56.8
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 56.853,
+    "end": 56.907
+  },
+  {
+    "text": "parte",
+    "type": "word",
+    "start": 56.96,
+    "end": 57.2
+  },
+  {
+    "text": "2.",
+    "type": "word",
+    "start": 57.28,
+    "end": 57.84
+  }
+]

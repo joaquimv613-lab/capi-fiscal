@@ -1,0 +1,158 @@
+{
+  "slug": "ep07-credito-parte2",
+  "titulo": "Crédito parte 2: de quem você compra muda o crédito",
+  "selo": "CRÉDITO · PARTE 2",
+  "fontes": [
+    "LC 214/2025, arts. 41, § 3º, 47, caput, § 2º, I, e § 9º, II, 168 a 171 e 78 (texto compilado com a LC 227/2026, Planalto)",
+    "LC 123/2006, art. 23, §§ 1º-A e 2º",
+    "Resolução CGSN 196/2026, que altera os arts. 58 e 59 da Resolução CGSN 140/2018 (crédito de quem compra do Simples e do MEI)",
+    "Agência Gov e Serpro, 01/09/2026 (Simples híbrido e créditos integrais para os clientes)",
+    "Exemplo numérico com valores ilustrativos, sem alíquota real"
+  ],
+  "capa": {
+    "linhas": [
+      "Parte 2:",
+      "O fornecedor"
+    ],
+    "destaque": "Muda o crédito",
+    "capi": "duvida"
+  },
+  "legenda": "Parte 2 de 4 da série sobre crédito de IBS e CBS.\nVale pra quem toma crédito: regime regular e Simples híbrido.\nComprar do regime regular ou do Simples híbrido dá crédito cheio, e do Simples no DAS dá crédito menor.\nO valor do crédito de quem compra do Simples muda conforme a faixa do fornecedor e ao longo da transição.\nO IBS e a CBS pagos na importação de mercadoria também viram crédito pra quem é do regime regular.\n\n#reformatributaria #creditotributario #ibs #cbs #simplesnacional #fornecedores #contabilidade #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Mesmo produto, mesmo preço"
+      ],
+      "grande": [
+        "Um fornecedor dá"
+      ],
+      "destaque": "mais crédito",
+      "capi": "duvida",
+      "fala": [
+        "Mesmo produto, mesmo preço, e um fornecedor dá mais crédito."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Pra quem toma crédito",
+        "cor": "credito"
+      },
+      "linhas": [
+        "Regime regular",
+        "e Simples híbrido"
+      ],
+      "destaque": "IBS e CBS da nota",
+      "destaque_cor": "credito",
+      "card": {
+        "rotulo": "Tua empresa no DAS ou MEI",
+        "valor": "Muda o preço",
+        "cor": "imposto"
+      },
+      "capi": "nota",
+      "fala": [
+        "Vale pra quem toma crédito, regime regular e Simples híbrido.",
+        "O crédito é o IBS e a CBS que vêm na nota.",
+        "Se tua empresa está no DAS ou é MEI, o fornecedor muda o preço, não o crédito."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "selo": {
+        "texto": "Comprou de quem?",
+        "cor": "credito"
+      },
+      "titulo": "Fornecedor",
+      "passos": [
+        "Regime regular: cheio",
+        "Simples híbrido: cheio",
+        "Simples no DAS: menor",
+        "Valor vem na nota"
+      ],
+      "capi": "apontando",
+      "fala": [
+        "Do regime regular, crédito cheio.",
+        "Do Simples híbrido, o mesmo crédito do regime regular.",
+        "Comprar do Simples no DAS dá crédito, mas menor, só o IBS e a CBS que ele paga dentro do DAS.",
+        "Vem informado na nota."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "MEI ou pessoa física",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Em regra,"
+      ],
+      "destaque": "sem crédito",
+      "destaque_cor": "alerta",
+      "card": {
+        "rotulo": "Casos especiais",
+        "valor": "Presumido",
+        "cor": "credito"
+      },
+      "capi": "triste",
+      "fala": [
+        "De MEI ou de pessoa física, em regra, não tem crédito.",
+        "Há casos com crédito presumido, como produtor rural e caminhoneiro autônomo."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "selo": {
+        "texto": "Exemplo",
+        "cor": "alerta"
+      },
+      "titulo": "Compra de R$ 1.000",
+      "linhas": [
+        {
+          "rotulo": "Regular: crédito",
+          "valor": "R$ 100",
+          "cor": "credito"
+        },
+        {
+          "rotulo": "Regular: custo",
+          "valor": "R$ 900",
+          "cor": "limao",
+          "total": true
+        },
+        {
+          "rotulo": "DAS: crédito",
+          "valor": "R$ 30",
+          "cor": "credito"
+        },
+        {
+          "rotulo": "DAS: custo",
+          "valor": "R$ 970",
+          "cor": "imposto",
+          "total": true
+        }
+      ],
+      "nota": "preço menos crédito · valores de exemplo",
+      "nota_cor": "alerta",
+      "capi": "calculadora",
+      "fala": [
+        "Exemplo, compra de mil reais.",
+        "Do regime regular, cem reais de crédito, custo de novecentos.",
+        "Do Simples no DAS, trinta reais de crédito, custo de novecentos e setenta.",
+        "Valores de exemplo, compara preço menos crédito."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Parte 3",
+      "linhas": [
+        "o que entra",
+        "e o que fica de fora"
+      ],
+      "proximo": "Parte 3: o que gera crédito",
+      "capi": "tchau",
+      "fala": [
+        "Na parte 3, o que entra no crédito e o que fica de fora."
+      ]
+    }
+  ]
+}
