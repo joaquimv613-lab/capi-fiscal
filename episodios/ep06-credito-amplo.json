@@ -1,0 +1,134 @@
+{
+  "slug": "ep06-credito-amplo",
+  "titulo": "Crédito amplo: o que passa a gerar crédito na empresa",
+  "selo": "CRÉDITO AMPLO",
+  "fontes": [
+    "EC 132/2023, CF art. 156-A, § 1º, VIII, e art. 195, § 16 (não cumulatividade do IBS e da CBS)",
+    "LC 214/2025, arts. 47 e 57 (texto compilado com a LC 227/2026, Planalto)",
+    "Decreto 12.955/2026 (Regulamento da CBS), arts. 47, 62 e 64",
+    "Lei 10.637/2002, art. 3º (crédito de PIS hoje, só para comparação)",
+    "Ministério da Fazenda, Perguntas e respostas da Reforma Tributária, perguntas 2 e 5",
+    "Receita Federal, curso CFC/RFB módulo 1 (IVA Dual), maio/2026"
+  ],
+  "capa": {
+    "linhas": [
+      "Imposto da compra"
+    ],
+    "destaque": "Vira crédito?",
+    "capi": "duvida"
+  },
+  "legenda": "No IBS e na CBS, a regra é: o que a empresa compra pra atividade gera crédito.\nTem exceções, e o crédito depende de nota certa.\nVale pra quem está no regime regular (o Simples tem regra própria).\nA Capi explica em um minuto.\n\n#reformatributaria #creditotributario #cbs #ibs #notafiscal #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Tem imposto da compra"
+      ],
+      "grande": [
+        "Você paga e"
+      ],
+      "destaque": "joga fora",
+      "capi": "susto",
+      "fala": [
+        "Tem imposto que você paga todo mês, e joga fora.",
+        "A reforma quer que você desconte isso, no IBS e na CBS."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "selo": {
+        "texto": "Exemplo",
+        "cor": "alerta"
+      },
+      "titulo": "Conta de exemplo",
+      "linhas": [
+        {
+          "rotulo": "Imposto da venda",
+          "valor": "R$ 100",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "Crédito compras",
+          "valor": "- R$ 60",
+          "cor": "credito"
+        },
+        {
+          "rotulo": "Você paga",
+          "valor": "R$ 40",
+          "cor": "limao",
+          "total": true
+        }
+      ],
+      "nota": "valores de exemplo",
+      "nota_cor": "alerta",
+      "capi": "calculadora",
+      "fala": [
+        "Crédito é isso, o imposto da compra é descontado do imposto da venda.",
+        "Num exemplo, a venda tem cem reais de imposto.",
+        "As compras dão sessenta reais de crédito.",
+        "Você paga quarenta reais."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "No IBS e na CBS",
+      "riscado": "Crédito restrito",
+      "passos": [
+        "Comprou pra atividade",
+        "IBS e CBS na nota",
+        "Gera crédito"
+      ],
+      "capi": "estrelinhas",
+      "fala": [
+        "Hoje, o crédito vem cheio de restrição.",
+        "No IBS e na CBS, o crédito vira a regra.",
+        "Conta de luz, internet, material de escritório da empresa, com IBS e CBS na nota, geram crédito."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Uso pessoal",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Joia,",
+        "carro do sócio"
+      ],
+      "destaque": "Sem crédito",
+      "destaque_cor": "alerta",
+      "capi": "eita",
+      "fala": [
+        "Mas tem exceção, o uso pessoal.",
+        "Joia, ou o carro do sócio pago pela empresa, não dão crédito."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Protege teu crédito",
+      "passos": [
+        "Nota eletrônica certa",
+        "IBS e CBS destacados",
+        "Imposto pago na compra"
+      ],
+      "capi": "pensando",
+      "fala": [
+        "E tem condição, sem nota eletrônica certa, sem crédito.",
+        "E se o fornecedor não pagar?",
+        "A regra da reforma liga o teu crédito ao imposto que foi pago na compra.",
+        "É pra isso que existem o split, e o recolhimento pelo próprio comprador."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Segue",
+      "linhas": [
+        "a Capi explica",
+        "a reforma todo dia"
+      ],
+      "fala": [
+        "Segue a Capi pra entender a reforma, um pedaço por dia."
+      ]
+    }
+  ]
+}
