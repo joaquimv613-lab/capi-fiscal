@@ -7,7 +7,7 @@ Dono: Joaquim (trabalha no departamento fiscal de uma contabilidade). Fala portu
 **Nada é publicado sem a aprovação do Joaquim.** O vídeo vai para o Metricool como **rascunho agendado**
 (`"draft": true`). Ele aprova tirando do rascunho no app do Metricool. Nunca crie post com `"draft": false`.
 
-## Produção do vídeo do dia (6 agentes, nesta ordem)
+## Produção do vídeo do dia (7 agentes, nesta ordem)
 
 Cada etapa tem um agente em `.claude/agents/`. Se os tipos de agente com esses nomes não estiverem disponíveis,
 crie um agente geral e passe para ele o conteúdo do arquivo `.claude/agents/<nome>.md` como instrução.
@@ -16,7 +16,9 @@ Os agentes conversam por arquivos na pasta `trabalho/<data>/` (crie a pasta do d
 0. Prepare a máquina: `bash kit/setup.sh` (precisa terminar com `SETUP OK`).
 1. **pauteiro** → escolhe o tema (`pauta/ideias.md` primeiro, depois `pauta/temas.md`) e escreve `trabalho/<data>/pauta.md`.
 2. **pesquisador** → levanta os fatos com fontes oficiais e escreve `trabalho/<data>/fatos.md`.
-3. **roteirista** → escreve `episodios/epNN-slug.json` seguindo `docs/roteiro.md`.
+2b. **analista** → analisa o TODO da informação e decide se o assunto cabe em 1 vídeo ou precisa de parte 1, 2, 3...
+   (`trabalho/<data>/analise.md`). O roteirista segue essa divisão.
+3. **roteirista** → escreve `episodios/epNN-slug.json` seguindo `docs/roteiro.md` e o `analise.md`.
 4. **pesquisador** (modo revisão) → confere cada número, data e afirmação do roteiro contra `fatos.md`.
    Se algo não tiver fonte, devolve ao roteirista. Se não der pra resolver, PARE e avise o Joaquim.
 5. **narrador** → gera a narração na voz oficial (ElevenLabs, Jonas), pega o tempo de cada palavra e faz a prévia.
@@ -32,7 +34,7 @@ Metricool." Se algo deu errado, diga o que foi e em que etapa parou.
   "híbrido" que recolhe IBS/CBS por fora, Simples no DAS, MEI) e as condições que mudam a resposta (ex.: no crédito,
   comprar de fornecedor do regime regular dá crédito maior do que comprar de quem está no Simples pelo DAS).
 - Se não couber em 1 vídeo de 40 a 60 s, faça **parte 1, parte 2, parte 3...** em vez de cortar informação.
-  A pauta planeja todas as partes, e as que faltam entram logo no topo de `pauta/temas.md` para os dias seguintes.
+  Quem decide quantas partes é o agente **analista**, depois de olhar o todo; a pauta propõe e o analista fecha, e as que faltam entram logo no topo de `pauta/temas.md` para os dias seguintes.
 - Cada parte diz na tela e na capa "PARTE N" e termina chamando a próxima. Nada de simplificar a ponto de omitir.
 
 ## Padrão de qualidade (aprovado pelo Joaquim em 27/12/2026)
