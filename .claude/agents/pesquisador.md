@@ -19,4 +19,8 @@ MODO REVISÃO (quando recebe o roteiro JSON):
 3. Reprove se: houver número sem fonte, número de exemplo que não está dito como exemplo, simplificação que
    vire erro (ex.: dizer que todo imposto vai pra fora em 2027, quando ICMS/ISS ainda ficam por dentro),
    ou promessa de resultado ("você vai pagar menos").
+   Reprove também se faltar informação que muda a resposta (pedido do Joaquim em 30/12/2026): para quem a regra
+   vale (regime regular, Simples "híbrido" que recolhe IBS/CBS por fora, Simples no DAS, MEI), de quem se compra,
+   exceções e condições. Se não couber em um vídeo, peça para dividir em partes, nunca para simplificar.
+   No MODO PESQUISA, levante sempre esses recortes (por regime, por tipo de fornecedor) mesmo que a pauta não peça.
 Seja rigoroso: o perfil é de quem trabalha na área e um erro queima a credibilidade.

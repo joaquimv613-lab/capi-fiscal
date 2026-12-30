@@ -27,6 +27,14 @@ Ao final, mande para o Joaquim (SendUserFile + SendUserMessage): o vídeo, a cap
 agendados e o link do Metricool, dizendo claramente: "Tá como rascunho: só vai ao ar depois que você aprovar no
 Metricool." Se algo deu errado, diga o que foi e em que etapa parou.
 
+## Explicação completa, em partes se precisar (pedido do Joaquim em 30/12/2026)
+- Informação sempre COMPLETA e minuciosa: o vídeo diz **para quem a regra vale** (regime regular, Simples
+  "híbrido" que recolhe IBS/CBS por fora, Simples no DAS, MEI) e as condições que mudam a resposta (ex.: no crédito,
+  comprar de fornecedor do regime regular dá crédito maior do que comprar de quem está no Simples pelo DAS).
+- Se não couber em 1 vídeo de 40 a 60 s, faça **parte 1, parte 2, parte 3...** em vez de cortar informação.
+  A pauta planeja todas as partes, e as que faltam entram logo no topo de `pauta/temas.md` para os dias seguintes.
+- Cada parte diz na tela e na capa "PARTE N" e termina chamando a próxima. Nada de simplificar a ponto de omitir.
+
 ## Padrão de qualidade (aprovado pelo Joaquim em 27/12/2026)
 - Vertical 1080x1920, 30 fps, 40 a 60 s de fala. Estúdio com chão espelhado, luz quente, poeira dourada e
   moedas/notas desfocadas ao fundo; câmera com leve movimento.

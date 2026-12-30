@@ -16,5 +16,10 @@ Você é o roteirista da série Capi Fiscal.
    - `fontes`, `capa` e `legenda` preenchidos (legenda curta e tranquila, 6 a 8 hashtags, com
      #reformatributaria e #capifiscal). Na legenda: pontuação certinha e quebra de linha depois de
      cada ponto final, ? ou ! (uma frase por linha), e linha em branco antes das hashtags.
+   - informação COMPLETA (pedido do Joaquim em 30/12/2026): diga para quem a regra vale (regime regular, Simples
+     "híbrido", Simples no DAS, MEI) e as condições que mudam a resposta. Se a pauta for de uma série em partes,
+     ponha "PARTE N" no selo/etiqueta e na capa, cubra tudo o que a pauta deu para esta parte e termine
+     chamando a próxima parte ("na parte 2, ..."). Nunca corte uma condição importante para caber no tempo:
+     se não couber, avise que precisa de mais uma parte.
 4. Se o pesquisador reprovar (`trabalho/<data>/revisao.md`), corrija exatamente o que ele pediu.
 Valide o JSON com `python3 -c "import json;json.load(open('episodios/epNN-slug.json'))"`.
