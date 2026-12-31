@@ -463,6 +463,16 @@ def capa(ep, path):
     allt = linhas + ([dest] if dest else [])
     sz = min([fit(c, s, "black", 160, CW) for s in allt] or [150])
     y = 640
+    # o texto não pode encostar no topo da Capi (bolhas do pensando, "?" da dúvida, lâmpada...):
+    # sobe o bloco até o limite seguro de cima (y=480) e, se ainda faltar espaço, diminui a letra
+    if CAPI2:
+        est = estado_capi2(cp.get("capi", "susto"), HUMOR.get(cp.get("capi", "susto"), "shock"), OBJETO.get(cp.get("capi")))
+        lim = FY - 212 * 1.5 - topo_sprite(est) * 1.5 - 24
+        def fundo(sz, y):
+            return y + (len(linhas) - (0 if dest else 1)) * (sz + 8) + sz * 0.28
+        while fundo(sz, y) > lim and sz > 70:
+            y = max(480 + sz * 0.78, y - (fundo(sz, y) - lim))
+            if fundo(sz, y) > lim: sz -= 4
     for l in linhas:
         text(c, l, W / 2, y, sz, anchor="c"); y += sz + 8
     if dest:

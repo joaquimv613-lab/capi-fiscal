@@ -13,3 +13,4 @@ Ordem no ar da série nova (padrão aprovado em 27/12/2026): 1º transição (ep
 | 04 | 2026-12-28 | CBS e IBS: o IVA dual | episodios/ep04-iva-dual.json | rascunho no Metricool p/ 30/12 18:00 (aguardando aprovação) |
 | 05 | 2026-12-29 | Split payment: o imposto separado na hora do pagamento | episodios/ep05-split-payment.json | rascunho apagado pelo Joaquim em 31/12; refazer em partes depois da série crédito (pauta/ideias.md) |
 | 06 | 2026-12-30 | Crédito amplo: o que passa a gerar crédito na empresa (1º com a Capi 2.0) | episodios/ep06-credito-amplo.json | rascunho no Metricool p/ 01/01 12:00 (aguardando aprovação) |
+| 06 | 2026-12-31 | Crédito parte 1: quem toma crédito de IBS e CBS | episodios/ep06-credito-parte1.json | rascunho no Metricool p/ 31/12 15:30 (aguardando aprovação) |
