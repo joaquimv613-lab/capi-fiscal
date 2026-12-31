@@ -23,3 +23,8 @@ Os 4 áudios continuam prontos no ElevenLabs (flows acima, status "completed"), 
 bloqueados (403) e nenhum mp3 chegou na conversa. Pauta: o topo é a própria série crédito, então não foi aberto tema
 novo nem gerada narração nova (evita gastar créditos com mais um áudio travado no mesmo bloqueio). Pedido de novo ao
 Joaquim que baixe os 4 mp3 (pelos links dos flows) e mande na conversa.
+
+## Agenda combinada com o Joaquim (31/12/2026)
+Ele vai baixar os 4 mp3 e mandar na conversa. Agenda (sempre rascunho, ele aprova no Metricool):
+parte 1 hoje (31/12) assim que o vídeo ficar pronto; parte 2 hoje à noite (19:00, limite da janela);
+partes 3 e 4 amanhã (01/01).
