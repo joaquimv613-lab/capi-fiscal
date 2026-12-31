@@ -39,30 +39,47 @@
         "cor": "credito"
       },
       "linhas": [
-        "Quase tudo"
+        {
+          "texto": "Quase tudo",
+          "em": 0.36
+        }
       ],
       "destaque": "Gera crédito",
       "destaque_cor": "credito",
       "card": {
         "rotulo": "Só",
         "valor": "IBS e CBS",
-        "cor": "limao"
+        "cor": "limao",
+        "em": 0.57
       },
       "capi": "estrelinhas",
       "fala": [
         "Vale pra quem toma crédito, regime regular e Simples híbrido.",
         "Na reforma, quase tudo que a empresa compra gera crédito.",
         "É crédito de IBS e CBS, o ICMS e o ISS seguem as regras deles."
-      ]
+      ],
+      "destaque_em": 0.48
     },
     {
       "tipo": "passos",
       "titulo": "Gera crédito",
       "passos": [
-        "Luz e internet",
-        "Material de escritório",
-        "Serviços da atividade",
-        "Máquinas, de uma vez"
+        {
+          "texto": "Luz e internet",
+          "em": 0.03
+        },
+        {
+          "texto": "Material de escritório",
+          "em": 0.16
+        },
+        {
+          "texto": "Serviços da atividade",
+          "em": 0.32
+        },
+        {
+          "texto": "Máquinas, de uma vez",
+          "em": 0.52
+        }
       ],
       "capi": "certo",
       "fala": [
@@ -78,21 +95,29 @@
         "cor": "alerta"
       },
       "linhas": [
-        "Joia, arte,",
-        "álcool, cigarro"
+        {
+          "texto": "Joia, arte,",
+          "em": 0.21
+        },
+        {
+          "texto": "álcool, cigarro",
+          "em": 0.37
+        }
       ],
       "destaque": "Sem crédito",
       "destaque_cor": "alerta",
       "card": {
         "rotulo": "Revende ou fabrica",
         "valor": "Dá crédito",
-        "cor": "credito"
+        "cor": "credito",
+        "em": 0.66
       },
       "capi": "errado",
       "fala": [
         "Exceção, uso pessoal, como joia, obra de arte, bebida alcoólica e cigarro.",
         "Mas se a empresa revende, ou usa pra fabricar o que vende, dá crédito."
-      ]
+      ],
+      "destaque_em": 0.5
     },
     {
       "tipo": "frase",
@@ -101,30 +126,50 @@
         "cor": "alerta"
       },
       "linhas": [
-        "Carro, casa,",
-        "seguro, combustível"
+        {
+          "texto": "Carro, casa,",
+          "em": 0.03
+        },
+        {
+          "texto": "seguro, combustível",
+          "em": 0.11
+        }
       ],
       "destaque": "Sem crédito",
       "destaque_cor": "alerta",
       "card": {
         "rotulo": "Uniforme e EPI",
         "valor": "Dá crédito",
-        "cor": "credito"
+        "cor": "credito",
+        "em": 0.76
       },
       "capi": "piscadinha",
       "fala": [
         "Carro, casa, seguro e combustível dados ao sócio, empregado ou parente, de graça ou abaixo do mercado, não dão.",
         "Mas uniforme e EPI do funcionário dão crédito."
-      ]
+      ],
+      "destaque_em": 0.63
     },
     {
       "tipo": "passos",
       "titulo": "Compra sem imposto",
       "passos": [
-        "Isenta ou imune",
-        "Alíquota zero",
-        "Diferimento, suspensão",
-        "Reduzida: crédito menor"
+        {
+          "texto": "Isenta ou imune",
+          "em": 0.04
+        },
+        {
+          "texto": "Alíquota zero",
+          "em": 0.19
+        },
+        {
+          "texto": "Diferimento, suspensão",
+          "em": 0.31
+        },
+        {
+          "texto": "Reduzida: crédito menor",
+          "em": 0.76
+        }
       ],
       "capi": "pensando",
       "fala": [

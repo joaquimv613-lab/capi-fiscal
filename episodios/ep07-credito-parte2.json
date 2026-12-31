@@ -40,22 +40,30 @@
         "cor": "credito"
       },
       "linhas": [
-        "Regime regular",
-        "e Simples híbrido"
+        {
+          "texto": "Regime regular",
+          "em": 0.1
+        },
+        {
+          "texto": "e Simples híbrido",
+          "em": 0.18
+        }
       ],
       "destaque": "IBS e CBS da nota",
       "destaque_cor": "credito",
       "card": {
         "rotulo": "Tua empresa no DAS ou MEI",
         "valor": "Muda o preço",
-        "cor": "imposto"
+        "cor": "imposto",
+        "em": 0.62
       },
       "capi": "nota",
       "fala": [
         "Vale pra quem toma crédito, regime regular e Simples híbrido.",
         "O crédito é o IBS e a CBS que vêm na nota.",
         "Se tua empresa está no DAS ou é MEI, o fornecedor muda o preço, não o crédito."
-      ]
+      ],
+      "destaque_em": 0.36
     },
     {
       "tipo": "passos",
@@ -65,10 +73,22 @@
       },
       "titulo": "Fornecedor",
       "passos": [
-        "Regime regular: cheio",
-        "Simples híbrido: cheio",
-        "Simples no DAS: menor",
-        "Valor vem na nota"
+        {
+          "texto": "Regime regular: cheio",
+          "em": 0.06
+        },
+        {
+          "texto": "Simples híbrido: cheio",
+          "em": 0.17
+        },
+        {
+          "texto": "Simples no DAS: menor",
+          "em": 0.42
+        },
+        {
+          "texto": "Valor vem na nota",
+          "em": 0.86
+        }
       ],
       "capi": "apontando",
       "fala": [
@@ -92,13 +112,15 @@
       "card": {
         "rotulo": "Casos especiais",
         "valor": "Presumido",
-        "cor": "credito"
+        "cor": "credito",
+        "em": 0.48
       },
       "capi": "triste",
       "fala": [
         "De MEI ou de pessoa física, em regra, não tem crédito.",
         "Há casos com crédito presumido, como produtor rural e caminhoneiro autônomo."
-      ]
+      ],
+      "destaque_em": 0.35
     },
     {
       "tipo": "conta",
@@ -111,24 +133,28 @@
         {
           "rotulo": "Regular: crédito",
           "valor": "R$ 100",
-          "cor": "credito"
+          "cor": "credito",
+          "em": 0.25
         },
         {
           "rotulo": "Regular: custo",
           "valor": "R$ 900",
           "cor": "limao",
-          "total": true
+          "total": true,
+          "em": 0.36
         },
         {
           "rotulo": "DAS: crédito",
           "valor": "R$ 30",
-          "cor": "credito"
+          "cor": "credito",
+          "em": 0.52
         },
         {
           "rotulo": "DAS: custo",
           "valor": "R$ 970",
           "cor": "imposto",
-          "total": true
+          "total": true,
+          "em": 0.63
         }
       ],
       "nota": "preço menos crédito · valores de exemplo",

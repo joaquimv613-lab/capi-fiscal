@@ -14,3 +14,6 @@ Ordem no ar da série nova (padrão aprovado em 27/12/2026): 1º transição (ep
 | 05 | 2026-12-29 | Split payment: o imposto separado na hora do pagamento | episodios/ep05-split-payment.json | rascunho apagado pelo Joaquim em 31/12; refazer em partes depois da série crédito (pauta/ideias.md) |
 | 06 | 2026-12-30 | Crédito amplo: o que passa a gerar crédito na empresa (1º com a Capi 2.0) | episodios/ep06-credito-amplo.json | rascunho no Metricool p/ 01/01 12:00 (aguardando aprovação) |
 | 06 | 2026-12-31 | Crédito parte 1: quem toma crédito de IBS e CBS | episodios/ep06-credito-parte1.json | rascunho no Metricool p/ 31/12 15:30 (aguardando aprovação) |
+| 07 | 2026-12-31 | Crédito parte 2: de quem você compra muda o crédito | episodios/ep07-credito-parte2.json | rascunho no Metricool p/ 31/12 19:00 (aguardando aprovação) |
+| 08 | 2026-12-31 | Crédito parte 3: o que gera crédito e o que não gera | episodios/ep08-credito-parte3.json | rascunho no Metricool p/ 01/01 15:00 (aguardando aprovação) |
+| 09 | 2026-12-31 | Crédito parte 4: o que precisa pro crédito valer (fecha a série) | episodios/ep09-credito-parte4.json | rascunho no Metricool p/ 01/01 18:00 (aguardando aprovação) |

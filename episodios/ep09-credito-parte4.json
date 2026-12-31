@@ -40,22 +40,30 @@
         "cor": "credito"
       },
       "linhas": [
-        "Nota eletrônica",
-        "correta"
+        {
+          "texto": "Nota eletrônica",
+          "em": 0.36
+        },
+        {
+          "texto": "correta",
+          "em": 0.45
+        }
       ],
       "destaque": "IBS e CBS destacados",
       "destaque_cor": "credito",
       "card": {
         "rotulo": "Condição",
         "valor": "1",
-        "cor": "limao"
+        "cor": "limao",
+        "em": 0.28
       },
       "capi": "atencao",
       "fala": [
         "Isso vale pra quem toma crédito, regime regular e Simples híbrido.",
         "Primeira condição, nota fiscal eletrônica correta, com o IBS e a CBS destacados.",
         "Se o fornecedor é do Simples no DAS, vale o valor informado na nota."
-      ]
+      ],
+      "destaque_em": 0.52
     },
     {
       "tipo": "passos",
@@ -65,9 +73,18 @@
       },
       "titulo": "Ligado ao imposto pago",
       "passos": [
-        "Pelo fornecedor",
-        "Pelo split",
-        "Pelo próprio comprador"
+        {
+          "texto": "Pelo fornecedor",
+          "em": 0.3
+        },
+        {
+          "texto": "Pelo split",
+          "em": 0.37
+        },
+        {
+          "texto": "Pelo próprio comprador",
+          "em": 0.43
+        }
       ],
       "capi": "imposto",
       "fala": [
@@ -78,16 +95,22 @@
     },
     {
       "tipo": "linha_tempo",
+      "selo": {
+        "texto": "Crédito vira dinheiro",
+        "cor": "credito"
+      },
       "titulo": "Quando pesa",
       "itens": [
         {
           "ano": "2026",
-          "texto": "ano de teste"
+          "texto": "ano de teste",
+          "em": 0.21
         },
         {
           "ano": "2027",
-          "texto": "CBS cobrada, crédito vale",
-          "cor": "credito"
+          "texto": "CBS cobrada",
+          "cor": "credito",
+          "em": 0.47
         }
       ],
       "capi": "real",
@@ -101,10 +124,22 @@
       "tipo": "passos",
       "titulo": "A série toda",
       "passos": [
-        "Quem toma",
-        "De quem comprar",
-        "O que entra",
-        "O que precisa"
+        {
+          "texto": "Quem toma",
+          "em": 0.22
+        },
+        {
+          "texto": "De quem comprar",
+          "em": 0.4
+        },
+        {
+          "texto": "O que entra",
+          "em": 0.63
+        },
+        {
+          "texto": "O que precisa",
+          "em": 0.8
+        }
       ],
       "capi": "confiante",
       "fala": [

@@ -11,9 +11,9 @@ Joaquim pode reordenar, apagar ou acrescentar temas à vontade.
 - [x] Split payment: o imposto separado na hora do pagamento (episodios/ep05-split-payment.json, 2026-12-29)
 - [x] Crédito amplo: o que passa a gerar crédito na empresa (episodios/ep06-credito-amplo.json, 2026-12-30)
 - [x] Crédito parte 1: quem toma crédito (episodios/ep06-credito-parte1.json, 2026-12-31)
-- [ ] Crédito parte 2: de quem você compra muda o crédito (episodios/ep07-credito-parte2.json, roteiro pronto)
-- [ ] Crédito parte 3: o que gera crédito e o que não gera (episodios/ep08-credito-parte3.json, roteiro pronto)
-- [ ] Crédito parte 4: o que precisa pro crédito valer (episodios/ep09-credito-parte4.json, roteiro pronto)
+- [x] Crédito parte 2: de quem você compra muda o crédito (episodios/ep07-credito-parte2.json, 2026-12-31)
+- [x] Crédito parte 3: o que gera crédito e o que não gera (episodios/ep08-credito-parte3.json, 2026-12-31)
+- [x] Crédito parte 4: o que precisa pro crédito valer (episodios/ep09-credito-parte4.json, 2026-12-31)
 - [ ] Imposto Seletivo: o "imposto do pecado" (o que entra e o que não entra)
 - [ ] Cesta básica nacional com alíquota zero
 - [ ] Setores com redução de 60% (saúde, educação e outros)

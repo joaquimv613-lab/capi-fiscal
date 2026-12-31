@@ -192,7 +192,8 @@ def m_frase(spec, ctl):
     n = len(linhas) + (1 if dest else 0) + (1 if cs else 0)
     T = Tempo(ctl, n)
     tc = T.proximo(cs) if cs else None
-    tl = [T.proximo() for _ in linhas]
+    tl = [T.proximo(l) for l in linhas]   # linha pode ser {"texto": ..., "em": 0.3} (docs/roteiro.md)
+    linhas = [l["texto"] if isinstance(l, dict) else l for l in linhas]
     td = T.proximo({"em": spec.get("destaque_em", 0.75)}) if dest else None
     def f(c, lt, gt, *a):
         pill_topo(c, spec, lt)
