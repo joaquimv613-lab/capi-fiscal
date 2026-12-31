@@ -17,3 +17,9 @@ Todas as contagens de palavras batem com o texto, palavra por palavra. A parte 3
 Os domínios elevenlabsusercontent.com e storage.googleapis.com continuam bloqueados (403). Foi pedido ao Joaquim
 que baixe os 4 mp3 e mande na conversa. Quando chegarem, copiar para `narracao-parteN.mp3` nesta pasta e renderizar
 com `--narracao trabalho/2026-12-30-credito/narracao-parteN.mp3 --palavras trabalho/2026-12-30-credito/palavras-parteN.json`.
+
+## 31/12/2026 (rodada agendada)
+Os 4 áudios continuam prontos no ElevenLabs (flows acima, status "completed"), mas os domínios do áudio seguem
+bloqueados (403) e nenhum mp3 chegou na conversa. Pauta: o topo é a própria série crédito, então não foi aberto tema
+novo nem gerada narração nova (evita gastar créditos com mais um áudio travado no mesmo bloqueio). Pedido de novo ao
+Joaquim que baixe os 4 mp3 (pelos links dos flows) e mande na conversa.
