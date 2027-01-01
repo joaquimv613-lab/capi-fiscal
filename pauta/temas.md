@@ -14,6 +14,11 @@ Joaquim pode reordenar, apagar ou acrescentar temas à vontade.
 - [x] Crédito parte 2: de quem você compra muda o crédito (episodios/ep07-credito-parte2.json, 2026-12-31)
 - [x] Crédito parte 3: o que gera crédito e o que não gera (episodios/ep08-credito-parte3.json, 2026-12-31)
 - [x] Crédito parte 4: o que precisa pro crédito valer (episodios/ep09-credito-parte4.json, 2026-12-31)
+- [ ] Split payment parte 2: pra quem vale, regime por regime (regular, Simples híbrido, Simples no DAS, MEI; quem compra) (ep11; divisão do analista em trabalho/2027-01-01/analise.md)
+- [ ] Split payment parte 3: em que pagamento e quem decide usar (boleto, Pix, TED/TEF; cartão depois; ligação com a nota) (ep12; trabalho/2027-01-01/analise.md)
+- [ ] Split payment parte 4: split e crédito (procedimento padrão x simplificado) (ep13; trabalho/2027-01-01/analise.md)
+- [ ] Split payment parte 5: recolhimento pelo adquirente (o comprador paga o imposto da compra) (ep14; trabalho/2027-01-01/analise.md)
+- [ ] Split payment parte 6: quando começa e o que fazer agora (fecha a série; reconferir cronograma no dia) (ep15; trabalho/2027-01-01/analise.md)
 - [ ] Imposto Seletivo: o "imposto do pecado" (o que entra e o que não entra)
 - [ ] Cesta básica nacional com alíquota zero
 - [ ] Setores com redução de 60% (saúde, educação e outros)

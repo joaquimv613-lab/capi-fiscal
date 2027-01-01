@@ -1,0 +1,165 @@
+{
+  "slug": "ep10-split-parte1",
+  "titulo": "Split payment parte 1: o que é e o que muda no caixa",
+  "selo": "SPLIT · PARTE 1",
+  "fontes": [
+    "LC 214/2025, arts. 4º, 27, 31, 32 (§ 3º) e 34, I (texto compilado com a LC 227/2026, Planalto)",
+    "Decreto 12.955/2026 (Regulamento da CBS), arts. 28 a 30",
+    "Receita Federal e CGIBS, Manual de Operações do Split Payment, versão 1.0.1 (set/2026), seções 1.2, 2.2 e 7.3.2",
+    "Comunicado Conjunto RFB/CGIBS de 24/12/2026",
+    "Comunicado Conjunto RFB/CGIBS de 30/12/2026 (implementação gradual do split payment)",
+    "ADCT, arts. 128 e 129 (ICMS e ISS na transição)"
+  ],
+  "capa": {
+    "linhas": [
+      "Parte 1:",
+      "IBS e CBS saem"
+    ],
+    "destaque": "Antes da conta?",
+    "capi": "susto"
+  },
+  "legenda": "Parte 1 da série sobre split payment.\nNo split payment, na hora do pagamento, o banco separa o IBS e a CBS da nota e manda pro governo.\nA empresa recebe o resto.\nO split é uma das cinco formas que a lei prevê pra quitar o IBS e a CBS (LC 214/2025, art. 27).\nNão é imposto novo, nem imposto sobre o Pix, e o ICMS e o ISS não passam pelo split.\nO split ainda não começou e não tem data pra ser obrigatório.\nNo começo, vai ser opcional e só em venda de empresa pra empresa; venda pra consumidor fica pra depois.\nNa parte 2: pra quem vale, regime por regime.\n\n#reformatributaria #splitpayment #ibs #cbs #fluxodecaixa #contabilidade #empreendedorismo #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "No split payment"
+      ],
+      "grande": [
+        "IBS e CBS"
+      ],
+      "destaque": "Saem no caminho",
+      "capi": "susto",
+      "fala": [
+        "Teu cliente paga, e o IBS e a CBS podem sair antes da tua conta: é o split payment."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "selo": {
+        "texto": "Exemplo",
+        "cor": "alerta"
+      },
+      "titulo": "Venda de exemplo",
+      "linhas": [
+        {
+          "rotulo": "Cliente paga",
+          "valor": "R$ 1.100"
+        },
+        {
+          "rotulo": "IBS e CBS",
+          "valor": "- R$ 100",
+          "cor": "imposto"
+        },
+        {
+          "rotulo": "Na tua conta",
+          "valor": "R$ 1.000",
+          "cor": "credito",
+          "total": true
+        }
+      ],
+      "nota": "o banco separa · valores de exemplo",
+      "nota_cor": "alerta",
+      "capi": "apontando",
+      "fala": [
+        "Na hora do pagamento, o banco separa o IBS e a CBS da nota, pro governo.",
+        "Num exemplo, o cliente paga mil e cem reais.",
+        "Cem vão pro governo, e mil caem na tua conta."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "O que não é",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Imposto novo?",
+        "Imposto no Pix?"
+      ],
+      "destaque": "Não",
+      "destaque_cor": "alerta",
+      "card": {
+        "rotulo": "ICMS e ISS",
+        "valor": "Fora do split",
+        "cor": "tinta"
+      },
+      "capi": "errado",
+      "fala": [
+        "Não é imposto novo, nem imposto sobre o Pix.",
+        "É o mesmo IBS e CBS da venda, e o governo não cobra taxa.",
+        "ICMS e ISS não passam pelo split."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "selo": {
+        "texto": "Vendas com split",
+        "cor": "tinta"
+      },
+      "titulo": "Teu caixa",
+      "riscado": "Imposto no caixa até a guia",
+      "passos": [
+        {
+          "texto": "Sai no pagamento",
+          "em": 0.35
+        },
+        {
+          "texto": "Mesmo imposto",
+          "em": 0.6
+        },
+        {
+          "texto": "Outro momento",
+          "em": 0.72
+        },
+        {
+          "texto": "Planeja o caixa",
+          "em": 0.88
+        }
+      ],
+      "capi": "real",
+      "fala": [
+        "Sem o split, você recebe tudo e paga o imposto depois, na guia.",
+        "Nas vendas com split, o imposto sai no pagamento.",
+        "Mesmo imposto, outro momento: se planeja."
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "Atenção",
+        "cor": "alerta"
+      },
+      "linhas": [
+        "Ainda não começou",
+        "Opcional, só"
+      ],
+      "destaque": "Entre empresas",
+      "card": {
+        "rotulo": "Obrigatório?",
+        "valor": "Sem data",
+        "cor": "alerta"
+      },
+      "capi": "atencao",
+      "fala": [
+        "Ainda não começou, e não tem data pra ser obrigatório.",
+        "No começo, só em venda de empresa pra empresa, e opcional.",
+        "Venda pra consumidor fica pra depois."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Parte 2",
+      "linhas": [
+        "pra quem vale?",
+        "regime por regime"
+      ],
+      "proximo": "Parte 2: pra quem vale",
+      "capi": "tchau",
+      "fala": [
+        "Vale pra tua empresa? Regime regular, Simples híbrido, Simples no DAS, MEI, cada um tem sua resposta.",
+        "Parte 2."
+      ]
+    }
+  ]
+}
