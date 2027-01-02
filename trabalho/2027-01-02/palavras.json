@@ -1,0 +1,998 @@
+[
+  {
+    "text": "Na",
+    "type": "word",
+    "start": 0,
+    "end": 0.12
+  },
+  {
+    "text": "parte",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+  },
+  {
+    "text": "1,",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 0.96,
+    "end": 1
+  },
+  {
+    "text": "banco",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.36
+  },
+  {
+    "text": "separa",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.84
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 1.88,
+    "end": 1.92
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 2,
+    "end": 2.64
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.88
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.6
+  },
+  {
+    "text": "da",
+    "type": "word",
+    "start": 3.64,
+    "end": 3.68
+  },
+  {
+    "text": "nota",
+    "type": "word",
+    "start": 3.76,
+    "end": 4
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 4.04,
+    "end": 4.08
+  },
+  {
+    "text": "pagamento.",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.92
+  },
+  {
+    "text": "Vale",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.28
+  },
+  {
+    "text": "pra",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.44
+  },
+  {
+    "text": "tua",
+    "type": "word",
+    "start": 5.467,
+    "end": 5.52
+  },
+  {
+    "text": "empresa?",
+    "type": "word",
+    "start": 5.76,
+    "end": 6.2
+  },
+  {
+    "text": "No",
+    "type": "word",
+    "start": 6.4,
+    "end": 6.48
+  },
+  {
+    "text": "começo,",
+    "type": "word",
+    "start": 6.64,
+    "end": 7.2
+  },
+  {
+    "text": "só",
+    "type": "word",
+    "start": 7.24,
+    "end": 7.44
+  },
+  {
+    "text": "entre",
+    "type": "word",
+    "start": 7.56,
+    "end": 7.68
+  },
+  {
+    "text": "empresas,",
+    "type": "word",
+    "start": 7.8,
+    "end": 8.4
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 8.44,
+    "end": 8.48
+  },
+  {
+    "text": "só",
+    "type": "word",
+    "start": 8.64,
+    "end": 8.8
+  },
+  {
+    "text": "se",
+    "type": "word",
+    "start": 8.88,
+    "end": 8.96
+  },
+  {
+    "text": "quiser.",
+    "type": "word",
+    "start": 9.08,
+    "end": 9.36
+  },
+  {
+    "text": "Consumidor",
+    "type": "word",
+    "start": 9.68,
+    "end": 10.08
+  },
+  {
+    "text": "pessoa",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.4
+  },
+  {
+    "text": "física",
+    "type": "word",
+    "start": 10.48,
+    "end": 10.88
+  },
+  {
+    "text": "fica",
+    "type": "word",
+    "start": 10.92,
+    "end": 11.12
+  },
+  {
+    "text": "fora.",
+    "type": "word",
+    "start": 11.2,
+    "end": 11.72
+  },
+  {
+    "text": "Quem",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.08
+  },
+  {
+    "text": "vende",
+    "type": "word",
+    "start": 12.16,
+    "end": 12.32
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 12.4,
+    "end": 12.48
+  },
+  {
+    "text": "regime",
+    "type": "word",
+    "start": 12.56,
+    "end": 12.8
+  },
+  {
+    "text": "regular",
+    "type": "word",
+    "start": 13.08,
+    "end": 13.36
+  },
+  {
+    "text": "é",
+    "type": "word",
+    "start": 13.44,
+    "end": 13.52
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 13.56,
+    "end": 13.6
+  },
+  {
+    "text": "caso",
+    "type": "word",
+    "start": 13.68,
+    "end": 13.84
+  },
+  {
+    "text": "principal:",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.8
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 14.84,
+    "end": 14.88
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 14.96,
+    "end": 15.52
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 15.6,
+    "end": 15.64
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 15.68,
+    "end": 15.76
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 15.84,
+    "end": 16.32
+  },
+  {
+    "text": "da",
+    "type": "word",
+    "start": 16.36,
+    "end": 16.4
+  },
+  {
+    "text": "nota",
+    "type": "word",
+    "start": 16.48,
+    "end": 16.8
+  },
+  {
+    "text": "saem",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.2
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 17.28,
+    "end": 17.36
+  },
+  {
+    "text": "pagamento.",
+    "type": "word",
+    "start": 17.44,
+    "end": 18.12
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 18.32,
+    "end": 18.64
+  },
+  {
+    "text": "que",
+    "type": "word",
+    "start": 18.72,
+    "end": 18.8
+  },
+  {
+    "text": "paga",
+    "type": "word",
+    "start": 18.88,
+    "end": 19.12
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 19.2,
+    "end": 19.68
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 19.76,
+    "end": 19.8
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 19.84,
+    "end": 20.32
+  },
+  {
+    "text": "por",
+    "type": "word",
+    "start": 20.4,
+    "end": 20.48
+  },
+  {
+    "text": "fora,",
+    "type": "word",
+    "start": 20.64,
+    "end": 21.04
+  },
+  {
+    "text": "pela",
+    "type": "word",
+    "start": 21.12,
+    "end": 21.28
+  },
+  {
+    "text": "regra,",
+    "type": "word",
+    "start": 21.36,
+    "end": 21.84
+  },
+  {
+    "text": "segue",
+    "type": "word",
+    "start": 21.92,
+    "end": 22.16
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 22.187,
+    "end": 22.213
+  },
+  {
+    "text": "regime",
+    "type": "word",
+    "start": 22.24,
+    "end": 22.48
+  },
+  {
+    "text": "regular.",
+    "type": "word",
+    "start": 22.56,
+    "end": 23.16
+  },
+  {
+    "text": "No",
+    "type": "word",
+    "start": 23.36,
+    "end": 23.44
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 23.52,
+    "end": 23.84
+  },
+  {
+    "text": "pelo",
+    "type": "word",
+    "start": 23.893,
+    "end": 24
+  },
+  {
+    "text": "DAS,",
+    "type": "word",
+    "start": 24.08,
+    "end": 24.56
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 24.6,
+    "end": 24.64
+  },
+  {
+    "text": "lei",
+    "type": "word",
+    "start": 24.72,
+    "end": 24.88
+  },
+  {
+    "text": "já",
+    "type": "word",
+    "start": 24.96,
+    "end": 25.12
+  },
+  {
+    "text": "prevê",
+    "type": "word",
+    "start": 25.28,
+    "end": 25.52
+  },
+  {
+    "text": "que",
+    "type": "word",
+    "start": 25.56,
+    "end": 25.6
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 25.68,
+    "end": 25.72
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 25.76,
+    "end": 26.24
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 26.32,
+    "end": 26.347
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 26.373,
+    "end": 26.4
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 26.48,
+    "end": 27.04
+  },
+  {
+    "text": "possam",
+    "type": "word",
+    "start": 27.2,
+    "end": 27.44
+  },
+  {
+    "text": "ser",
+    "type": "word",
+    "start": 27.52,
+    "end": 27.6
+  },
+  {
+    "text": "quitados",
+    "type": "word",
+    "start": 27.68,
+    "end": 28.08
+  },
+  {
+    "text": "pelo",
+    "type": "word",
+    "start": 28.12,
+    "end": 28.24
+  },
+  {
+    "text": "split.",
+    "type": "word",
+    "start": 28.32,
+    "end": 28.8
+  },
+  {
+    "text": "Mas",
+    "type": "word",
+    "start": 29.2,
+    "end": 29.36
+  },
+  {
+    "text": "como",
+    "type": "word",
+    "start": 29.44,
+    "end": 29.52
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 29.56,
+    "end": 29.6
+  },
+  {
+    "text": "banco",
+    "type": "word",
+    "start": 29.68,
+    "end": 29.84
+  },
+  {
+    "text": "vai",
+    "type": "word",
+    "start": 29.92,
+    "end": 30
+  },
+  {
+    "text": "separar",
+    "type": "word",
+    "start": 30.08,
+    "end": 30.56
+  },
+  {
+    "text": "isso",
+    "type": "word",
+    "start": 30.68,
+    "end": 30.88
+  },
+  {
+    "text": "ainda",
+    "type": "word",
+    "start": 31.04,
+    "end": 31.28
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 31.333,
+    "end": 31.44
+  },
+  {
+    "text": "foi",
+    "type": "word",
+    "start": 31.52,
+    "end": 31.64
+  },
+  {
+    "text": "detalhado.",
+    "type": "word",
+    "start": 31.68,
+    "end": 32.24
+  },
+  {
+    "text": "Pro",
+    "type": "word",
+    "start": 32.48,
+    "end": 32.64
+  },
+  {
+    "text": "MEI,",
+    "type": "word",
+    "start": 32.76,
+    "end": 33.04
+  },
+  {
+    "text": "que",
+    "type": "word",
+    "start": 33.12,
+    "end": 33.2
+  },
+  {
+    "text": "paga",
+    "type": "word",
+    "start": 33.28,
+    "end": 33.52
+  },
+  {
+    "text": "I-B-S",
+    "type": "word",
+    "start": 33.6,
+    "end": 34.08
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 34.16,
+    "end": 34.2
+  },
+  {
+    "text": "C-B-S",
+    "type": "word",
+    "start": 34.24,
+    "end": 34.72
+  },
+  {
+    "text": "em",
+    "type": "word",
+    "start": 34.76,
+    "end": 34.8
+  },
+  {
+    "text": "valor",
+    "type": "word",
+    "start": 34.92,
+    "end": 35.04
+  },
+  {
+    "text": "fixo,",
+    "type": "word",
+    "start": 35.2,
+    "end": 35.84
+  },
+  {
+    "text": "as",
+    "type": "word",
+    "start": 35.92,
+    "end": 36
+  },
+  {
+    "text": "regras",
+    "type": "word",
+    "start": 36.04,
+    "end": 36.32
+  },
+  {
+    "text": "publicadas",
+    "type": "word",
+    "start": 36.44,
+    "end": 36.8
+  },
+  {
+    "text": "até",
+    "type": "word",
+    "start": 36.88,
+    "end": 37.04
+  },
+  {
+    "text": "agora",
+    "type": "word",
+    "start": 37.12,
+    "end": 37.44
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 37.48,
+    "end": 37.6
+  },
+  {
+    "text": "trazem",
+    "type": "word",
+    "start": 37.64,
+    "end": 38
+  },
+  {
+    "text": "nada",
+    "type": "word",
+    "start": 38.04,
+    "end": 38.24
+  },
+  {
+    "text": "específico",
+    "type": "word",
+    "start": 38.32,
+    "end": 38.88
+  },
+  {
+    "text": "sobre",
+    "type": "word",
+    "start": 38.92,
+    "end": 39.12
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 39.147,
+    "end": 39.173
+  },
+  {
+    "text": "split.",
+    "type": "word",
+    "start": 39.2,
+    "end": 39.84
+  },
+  {
+    "text": "Quem",
+    "type": "word",
+    "start": 40.08,
+    "end": 40.24
+  },
+  {
+    "text": "compra?",
+    "type": "word",
+    "start": 40.32,
+    "end": 40.92
+  },
+  {
+    "text": "O",
+    "type": "word",
+    "start": 41.12,
+    "end": 41.16
+  },
+  {
+    "text": "split",
+    "type": "word",
+    "start": 41.2,
+    "end": 41.68
+  },
+  {
+    "text": "mexe",
+    "type": "word",
+    "start": 41.72,
+    "end": 42
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 42.04,
+    "end": 42.08
+  },
+  {
+    "text": "dinheiro",
+    "type": "word",
+    "start": 42.16,
+    "end": 42.4
+  },
+  {
+    "text": "de",
+    "type": "word",
+    "start": 42.48,
+    "end": 42.52
+  },
+  {
+    "text": "quem",
+    "type": "word",
+    "start": 42.56,
+    "end": 42.72
+  },
+  {
+    "text": "vende.",
+    "type": "word",
+    "start": 42.8,
+    "end": 43.36
+  },
+  {
+    "text": "Regime",
+    "type": "word",
+    "start": 43.52,
+    "end": 43.84
+  },
+  {
+    "text": "regular",
+    "type": "word",
+    "start": 44.08,
+    "end": 44.32
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 44.373,
+    "end": 44.427
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 44.48,
+    "end": 44.8
+  },
+  {
+    "text": "por",
+    "type": "word",
+    "start": 44.84,
+    "end": 44.88
+  },
+  {
+    "text": "fora",
+    "type": "word",
+    "start": 45.04,
+    "end": 45.36
+  },
+  {
+    "text": "creditam",
+    "type": "word",
+    "start": 45.44,
+    "end": 45.92
+  },
+  {
+    "text": "o",
+    "type": "word",
+    "start": 45.96,
+    "end": 46
+  },
+  {
+    "text": "que",
+    "type": "word",
+    "start": 46.04,
+    "end": 46.08
+  },
+  {
+    "text": "foi",
+    "type": "word",
+    "start": 46.16,
+    "end": 46.293
+  },
+  {
+    "text": "recolhido.",
+    "type": "word",
+    "start": 46.347,
+    "end": 47.12
+  },
+  {
+    "text": "Simples",
+    "type": "word",
+    "start": 47.16,
+    "end": 47.52
+  },
+  {
+    "text": "no",
+    "type": "word",
+    "start": 47.56,
+    "end": 47.6
+  },
+  {
+    "text": "DAS",
+    "type": "word",
+    "start": 47.68,
+    "end": 48
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 48.027,
+    "end": 48.053
+  },
+  {
+    "text": "MEI",
+    "type": "word",
+    "start": 48.08,
+    "end": 48.4
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 48.48,
+    "end": 48.64
+  },
+  {
+    "text": "tomam",
+    "type": "word",
+    "start": 48.72,
+    "end": 48.96
+  },
+  {
+    "text": "crédito,",
+    "type": "word",
+    "start": 49.04,
+    "end": 49.68
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 49.76,
+    "end": 49.84
+  },
+  {
+    "text": "se",
+    "type": "word",
+    "start": 49.88,
+    "end": 49.92
+  },
+  {
+    "text": "entram",
+    "type": "word",
+    "start": 50,
+    "end": 50.24
+  },
+  {
+    "text": "na",
+    "type": "word",
+    "start": 50.28,
+    "end": 50.32
+  },
+  {
+    "text": "primeira",
+    "type": "word",
+    "start": 50.4,
+    "end": 50.64
+  },
+  {
+    "text": "fase",
+    "type": "word",
+    "start": 50.72,
+    "end": 51.12
+  },
+  {
+    "text": "ainda",
+    "type": "word",
+    "start": 51.24,
+    "end": 51.44
+  },
+  {
+    "text": "não",
+    "type": "word",
+    "start": 51.52,
+    "end": 51.68
+  },
+  {
+    "text": "foi",
+    "type": "word",
+    "start": 51.72,
+    "end": 51.84
+  },
+  {
+    "text": "definido.",
+    "type": "word",
+    "start": 51.92,
+    "end": 52.8
+  },
+  {
+    "text": "Em",
+    "type": "word",
+    "start": 52.88,
+    "end": 52.96
+  },
+  {
+    "text": "que",
+    "type": "word",
+    "start": 53.04,
+    "end": 53.12
+  },
+  {
+    "text": "pagamento,",
+    "type": "word",
+    "start": 53.2,
+    "end": 53.92
+  },
+  {
+    "text": "e",
+    "type": "word",
+    "start": 53.973,
+    "end": 54.027
+  },
+  {
+    "text": "quem",
+    "type": "word",
+    "start": 54.08,
+    "end": 54.24
+  },
+  {
+    "text": "decide",
+    "type": "word",
+    "start": 54.32,
+    "end": 54.64
+  },
+  {
+    "text": "usar?",
+    "type": "word",
+    "start": 54.72,
+    "end": 55.28
+  },
+  {
+    "text": "Parte",
+    "type": "word",
+    "start": 55.36,
+    "end": 55.52
+  },
+  {
+    "text": "3.",
+    "type": "word",
+    "start": 55.68,
+    "end": 56.32
+  }
+]

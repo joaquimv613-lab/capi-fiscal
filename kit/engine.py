@@ -255,21 +255,56 @@ def m_conta(spec, ctl):
     tl = [T.proximo(l) for l in linhas]
     tn = T.proximo() if nota else None
     rows_h = [150 if not l.get("total") else 165 for l in linhas]
-    def f(c, lt, gt, *a):
-        top = 520
-        if tit:
-            slide(c, lt, 0.05, lambda: badge_titulo(c, spec.get("numero"), tit)); top = 680
-        else:
-            pill_topo(c, spec, lt); top = 660
+    selo_e_tit = bool(tit and spec.get("selo"))
+    ty = 680 if selo_e_tit else 560            # com selo, o título desce para baixo do selo (y=520)
+    top = (ty + 120) if tit else 660
+    # menor tamanho lado a lado do card: abaixo de 48 px a cena passa para o layout empilhado
+    _c = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8))
+    rv = [(l["rotulo"].upper(), l.get("valor", "").upper()) for l in linhas]
+    sz_l = min([par_cabe(_c, r, "xb", v, "black", 62) for (r, v), l in zip(rv, linhas) if not l.get("total")] or [62])
+    sz_t = min([par_cabe(_c, r, "black", v, "black", 70) for (r, v), l in zip(rv, linhas) if l.get("total")] or [70])
+    # lado a lado pequeno demais (< 48 px): empilha rótulo em cima e valor embaixo, centralizados e maiores
+    empilha = bool(linhas) and min(sz_l, sz_t) < 48
+    limite = 1374 if nota else 1480            # fundo do card; a nota (≈116 px) fica acima de y≈1490
+    if empilha:
+        rs = min(fit(_c, r, "black" if l.get("total") else "xb", 46, CW - 120) for (r, v), l in zip(rv, linhas))
+        vs = min(fit(_c, v, "black", 66, CW - 120) for r, v in rv)
+        def alturas(rs, vs): return [rs + vs + 40 + (15 if l.get("total") else 0) for l in linhas]
+        while top + sum(alturas(rs, vs)) + 40 > limite and vs > 50:
+            vs -= 2; rs = min(rs, max(36, vs - 18))
+        rows_h = alturas(rs, vs)
+        h = sum(rows_h) + 40
+    else:
+        if selo_e_tit and nota:                # card desceu 120: encolhe as linhas se a nota passaria de y≈1490
+            sobra = (top + sum(rows_h) + 80) - limite
+            if sobra > 0:
+                corte = min(25, -(-sobra // max(1, len(linhas))))
+                rows_h = [rh - corte for rh in rows_h]
         h = sum(rows_h) + 80
+    def f(c, lt, gt, *a):
+        if tit:
+            if selo_e_tit: pill_topo(c, spec, lt)
+            slide(c, lt, 0.05, lambda: badge_titulo(c, spec.get("numero"), tit, y=ty))
+        else:
+            pill_topo(c, spec, lt)
         if tl and lt >= tl[0] - 0.15:
             slide(c, lt, tl[0] - 0.15, lambda: card(c, LX, top, CW, h), d=0.35, giro="y")
-        y = top + 120
-        for l, t, rh in zip(linhas, tl, rows_h):
+        y = top + (20 if empilha else 120)
+        for k, (l, t, rh) in enumerate(zip(linhas, tl, rows_h)):
             col = cor(l.get("cor"), TINTA)
-            def row(l=l, y=y, col=col, t=t):
+            def row(l=l, y=y, col=col, t=t, k=k, rh=rh):
                 rot, val = l["rotulo"].upper(), l.get("valor", "").upper()
-                if l.get("total"):
+                if empilha:
+                    tot = l.get("total")
+                    if k:   # divisória entre as linhas (mais forte antes do total)
+                        c.set_source_rgba(0, 0, 0, 0.15 if tot else 0.07); c.rectangle(LX + 60, y - 2, CW - 120, 4 if tot else 3); c.fill()
+                    yr = y + 20 + (15 if tot else 0) + rs * 0.75; yv = yr + 12 + vs * 0.75
+                    if tot:
+                        highlight_word(c, lt, t + 0.2, rot, MX, yr, rs, anchor="c", burst=l.get("cor") != "alerta")
+                    else:
+                        text(c, rot, MX, yr, rs, TINTA, "xb", anchor="c")
+                    text(c, val, MX, yv + 4, vs, col, "black", anchor="c")
+                elif l.get("total"):
                     c.set_source_rgba(0, 0, 0, 0.15); c.rectangle(LX + 60, y - 90, CW - 120, 5); c.fill()
                     sz = par_cabe(c, rot, "black", val, "black", 70)
                     # o total respeita a "cor" do JSON; total de erro (alerta) não solta confete
@@ -326,6 +361,12 @@ def m_passos(spec, ctl):
     T = Tempo(ctl, len(passos) + 1)
     tt = T.proximo()
     tp = [T.proximo(p) for p in passos]
+    # 4 passos + riscado passavam de y≈1500 e o conteúdo não cabia acima da legenda (encostava nela):
+    # só nesse caso os cartões ficam um pouco mais baixos e mais juntos, terminando em y≈1490
+    y_ini = 700 + (110 if risc else 0) + (60 if tit else 0) + 40
+    passo, ch = 175, 140
+    if len(passos) > 1 and y_ini + (len(passos) - 1) * passo + ch > 1500:
+        ch = 124; passo = max(ch + 24, (1490 - y_ini - ch) / (len(passos) - 1))
     def f(c, lt, gt, *a):
         pill_topo(c, spec, lt)
         y = 700
@@ -348,13 +389,13 @@ def m_passos(spec, ctl):
             lab = labs[k]
             fill = LIMAO if k == len(passos) - 1 else BRANCO
             def st(lab=lab, y=y, k=k, fill=fill):
-                card(c, LX, y, CW, 140, 36, fill=fill)
+                card(c, LX, y, CW, ch, 36, fill=fill)
                 font(c, "xb", s2); gw = 84 + 26 + tw(c, lab); gx = MX - gw / 2     # bolinha + texto, centralizados
-                ball(c, gx + 42, y + 70, 42, TINTA)
-                text(c, str(k + 1), gx + 42, y + 90, 54, BRANCO, "black", anchor="c", depth=False)
-                text(c, lab, gx + 110, y + 70 + s2 * 0.36, s2, TINTA, "xb")
+                ball(c, gx + 42, y + ch / 2, 42, TINTA)
+                text(c, str(k + 1), gx + 42, y + ch / 2 + 20, 54, BRANCO, "black", anchor="c", depth=False)
+                text(c, lab, gx + 110, y + ch / 2 + s2 * 0.36, s2, TINTA, "xb")
             if lt >= t: slide(c, lt, t, st, dy=40, giro="y" if k % 2 == 0 else "x")
-            y += 175
+            y += passo
         capi_final(c, spec, lt, gt, T.S, padrao="baixo", alto=True)
     return f
 

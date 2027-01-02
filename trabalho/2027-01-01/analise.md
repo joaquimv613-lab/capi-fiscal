@@ -375,3 +375,32 @@ adquirente" virou a parte 5.
 - **Regimes específicos:** como o split funciona em cada um (fato 51).
 - **Cronograma e art. 48:** reconferir no dia da P6 (e da P4) qualquer ato ou comunicado novo; referendo do acordo do
   STF sobre a cobrança (fato 49) sem resultado localizado.
+
+---
+
+## NOTA DE 02/01/2027 (analista): G4 agora tem regra. Leia antes de fazer a PARTE 5 (ep14)
+
+Fonte: `trabalho/2027-01-02/fatos.md`, item F26-A (pesquisador achou em 02/01 as Res. CGSN 196/2026 e 199/2026).
+Detalhe em `trabalho/2027-01-02/analise.md`, seção 3. A série continua com 6 partes.
+
+- **G4 deixou de ser EM ABERTO.** Pelo **§ 2º do art. 45-B da Res. CGSN 140**, na redação da **Res. CGSN 199/2026**
+  (DOU 22/12/2026, efeitos a partir de 1º/01/2027; revogou o parágrafo único que a Res. CGSN 196/2026 tinha posto), o
+  fornecedor do Simples informa no **PGDAS-D do período de apuração da operação** o valor que o comprador recolheu, e
+  esse valor é **deduzido do IBS e da CBS devidos nesse período**. Status: OK (cópia do DOU no clipping do STJ; a
+  versão certificada do DOU ainda não foi aberta: reconferir no dia da P5).
+- **O que muda na PARTE 5:** na ideia 2, sai "mas como isso fica no DAS do fornecedor ainda não foi detalhado (fatos 26,
+  36)"; entra o núcleo "o fornecedor do Simples informa esse valor na declaração do Simples do mês da venda e desconta do
+  IBS e da CBS que deve" (frase final a cargo do pesquisador no dia). Fatos da P5: acrescentar F26-A (de 02/01).
+- **Continua em aberto (não muda a P5):** G5, como o comprador paga (guia, sistema, prazo) e quanto paga ao fornecedor;
+  a P5 mantém "ainda não foi detalhado" para isso. E, para o SPLIT (inciso I), como o valor entra no PGDAS-D: o § 1º só
+  por interpretação, NÃO USAR; não dizer "o split abate do DAS".
+- **Cuidado novo:** o § 2º fala em PGDAS-D (Simples no DAS). Se vale na compra de MEI, e como o MEI desconta, não tem
+  fonte: a P5 diz "fornecedor do Simples no DAS", nunca "do Simples e do MEI" (pendência para o pesquisador).
+- **Tamanho da P5:** a regra nova ocupa mais espaço que o "ainda não foi detalhado" antigo (uns 50 caracteres a mais);
+  a estimativa passa de ~820 para ~870 (no limite; a voz Jonas faz ~14,7 caracteres/s, então 870 ≈ 59 s). Se passar de
+  870, sai primeiro da fala a frase "se pagar a mais, a sobra vai pro fornecedor" (vai inteira pra legenda, junto com os
+  "3 dias úteis") e encurta-se a definição da ideia 1; nunca as ressalvas "só regime regular / híbrido pela regra; DAS e
+  MEI não podem", "é opcional" e "como pagar e quanto fica pro fornecedor ainda não foi detalhado". Se não couber, o
+  analista reavalia no dia (não cortar condição).
+- **PARTE 2 (ep11), para registro:** a frase do DAS mudou. Em vez de "como vai funcionar ainda não foi definido", usar
+  "a lei já prevê (...) mas como o banco vai separar isso na prática ainda não foi detalhado" (F26-B de 02/01).

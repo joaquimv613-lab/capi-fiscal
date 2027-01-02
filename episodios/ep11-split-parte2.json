@@ -1,0 +1,177 @@
+{
+  "slug": "ep11-split-parte2",
+  "titulo": "Split payment parte 2: pra quem vale, regime por regime",
+  "selo": "SPLIT · PARTE 2",
+  "titulo_tiktok": "Split parte 2: vale pra tua empresa? Regime por regime",
+  "fontes": [
+    "LC 214/2025, arts. 31, 32 (§ 3º), 41 (§ 3º) e 47 (texto compilado com a LC 227/2026, Planalto)",
+    "LC 123/2006, arts. 13 (§ 9º), 18-A (§ 3º) e 21 (§ 3º-A, incluído pela LC 214/2025)",
+    "Decreto 12.955/2026 (Regulamento da CBS), art. 26, § 4º, II",
+    "Resolução CGSN 140/2018, art. 45-B (redação das Res. CGSN 190/2026 e 199/2026)",
+    "Receita Federal e CGIBS, Manual de Operações do Split Payment, versão 1.0.1 (set/2026), seção 7.3.2",
+    "Comunicado Conjunto RFB/CGIBS de 30/12/2026 (implementação gradual do split payment)"
+  ],
+  "capa": {
+    "linhas": [
+      "Parte 2: split",
+      "vale pra tua"
+    ],
+    "destaque": "Empresa?",
+    "capi": "duvida"
+  },
+  "legenda": "Parte 2 da série sobre split payment: pra quem vale, regime por regime.\nNa parte 1: no split, o banco separa o IBS e a CBS da nota na hora do pagamento, e a empresa recebe o resto.\nNo começo, o uso vai ser opcional e só em venda de empresa pra empresa; venda pra consumidor pessoa física fica fora dessa primeira etapa.\nQuem vende no regime regular (lucro real ou presumido) é o caso principal: o IBS e a CBS da nota saem no pagamento.\nSimples que paga IBS e CBS por fora: pela regra, segue o regime regular.\nSimples no DAS: a lei já prevê que o IBS e a CBS também possam ser quitados pelo split, mas como o banco vai separar isso na prática ainda não foi detalhado.\nMEI, que paga IBS e CBS em valor fixo: as regras publicadas até agora não trazem nada específico sobre o split.\nE quem compra?\nO split mexe no dinheiro de quem vende.\nRegime regular e Simples que paga por fora creditam o que foi recolhido (detalhe na parte 4).\nSimples no DAS e MEI não tomam crédito de IBS e CBS, e se as compras deles entram na primeira fase ainda não foi definido.\nNa parte 3: em que pagamento isso acontece, e quem decide usar.\n\n#reformatributaria #splitpayment #simplesnacional #mei #ibs #cbs #contabilidade #capifiscal",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "pequeno": [
+        "Split · Parte 2"
+      ],
+      "grande": [
+        "Vale pra"
+      ],
+      "destaque": "Tua empresa?",
+      "capi": "duvida",
+      "fala": [
+        "Na parte 1, o banco separa o IBS e a CBS da nota no pagamento.",
+        "Vale pra tua empresa?"
+      ]
+    },
+    {
+      "tipo": "frase",
+      "selo": {
+        "texto": "No começo",
+        "cor": "tinta"
+      },
+      "card": {
+        "rotulo": "Só se quiser",
+        "valor": "Só entre empresas",
+        "cor": "credito"
+      },
+      "linhas": [
+        "Consumidor",
+        "pessoa física"
+      ],
+      "destaque": "Fora da 1ª etapa",
+      "destaque_cor": "imposto",
+      "capi": "atencao",
+      "fala": [
+        "No começo, só entre empresas, e só se quiser.",
+        "Consumidor pessoa física fica fora."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "selo": {
+        "texto": "1ª fase: opcional, B2B",
+        "cor": "tinta"
+      },
+      "titulo": "Quem vende",
+      "linhas": [
+        {
+          "rotulo": "Lucro real",
+          "valor": "Caso principal",
+          "cor": "credito",
+          "em": 0.12
+        },
+        {
+          "rotulo": "Presumido",
+          "valor": "Caso principal",
+          "cor": "credito",
+          "em": 0.25
+        },
+        {
+          "rotulo": "Simples por fora",
+          "valor": "Pela regra, igual",
+          "cor": "credito",
+          "em": 0.7
+        }
+      ],
+      "nota": "IBS e CBS da nota saem no pagamento",
+      "nota_cor": "imposto",
+      "capi": "certo",
+      "fala": [
+        "Quem vende no regime regular é o caso principal: o IBS e a CBS da nota saem no pagamento.",
+        "Simples que paga IBS e CBS por fora, pela regra, segue o regime regular."
+      ]
+    },
+    {
+      "tipo": "passos",
+      "selo": {
+        "texto": "Quem vende",
+        "cor": "tinta"
+      },
+      "titulo": "Simples no DAS e MEI",
+      "passos": [
+        {
+          "texto": "DAS: lei prevê o split",
+          "em": 0.15
+        },
+        {
+          "texto": "Como separa: sem detalhe",
+          "em": 0.45
+        },
+        {
+          "texto": "MEI: sem regra específica",
+          "em": 0.8
+        }
+      ],
+      "capi": "lupa",
+      "fala": [
+        "No Simples pelo DAS, a lei já prevê que o IBS e a CBS possam ser quitados pelo split.",
+        "Mas como o banco vai separar isso ainda não foi detalhado.",
+        "Pro MEI, que paga IBS e CBS em valor fixo, as regras publicadas até agora não trazem nada específico sobre o split."
+      ]
+    },
+    {
+      "tipo": "conta",
+      "titulo": "Quem compra",
+      "linhas": [
+        {
+          "rotulo": "Regime regular",
+          "valor": "Credita o recolhido",
+          "cor": "credito",
+          "em": 0.3
+        },
+        {
+          "rotulo": "Simples por fora",
+          "valor": "Credita o recolhido",
+          "cor": "credito",
+          "em": 0.42
+        },
+        {
+          "rotulo": "DAS e MEI",
+          "valor": "Sem crédito",
+          "cor": "cinza",
+          "em": 0.66
+        },
+        {
+          "rotulo": "DAS/MEI 1ª fase",
+          "valor": "Não definido",
+          "cor": "cinza",
+          "em": 0.86
+        }
+      ],
+      "nota": "Crédito: detalhe na parte 4",
+      "nota_cor": "tinta",
+      "capi": "apontando",
+      "fala": [
+        "Quem compra? O split mexe no dinheiro de quem vende.",
+        "Regime regular e Simples por fora creditam o que foi recolhido.",
+        "Simples no DAS e MEI não tomam crédito, e se entram na primeira fase ainda não foi definido."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "grande": "Parte 3",
+      "linhas": [
+        "em que pagamento?",
+        "quem decide usar?"
+      ],
+      "proximo": "Parte 3: em que pagamento",
+      "capi": "tchau",
+      "fala": [
+        "Em que pagamento, e quem decide usar? Parte 3."
+      ]
+    }
+  ]
+}
